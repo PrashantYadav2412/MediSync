@@ -341,6 +341,63 @@ const DEFAULT_PATIENTS = [
   },
 ];
 
+const DEPARTMENT_DOCTORS = {
+  Cardiology: [
+    { name: "Dr. Ananya Sharma", specialty: "Senior Cardiologist", room: "Room 204" },
+    { name: "Dr. Kabir Malhotra", specialty: "Interventional Cardiology", room: "Room 206" },
+  ],
+  Orthopedics: [
+    { name: "Dr. Vikram Nair", specialty: "Joint & Trauma", room: "Room 112" },
+    { name: "Dr. Neha Kulkarni", specialty: "Sports Orthopedics", room: "Room 114" },
+  ],
+  Pediatrics: [
+    { name: "Dr. Meera Patel", specialty: "Child Specialist", room: "Room 105" },
+    { name: "Dr. Arjun Menon", specialty: "Neonatology", room: "Room 107" },
+  ],
+  "General Medicine": [
+    { name: "Dr. Rohan Verma", specialty: "Internal Medicine", room: "Room 101" },
+    { name: "Dr. Sanya Iyer", specialty: "Family Physician", room: "Room 103" },
+  ],
+  "Diagnostics & Lab": [
+    { name: "Phlebotomy Bay 03", specialty: "Blood & Pathology", room: "Lab Wing B" },
+    { name: "Radiology Suite 02", specialty: "Imaging & ECG", room: "Lab Wing B" },
+  ],
+  Dermatology: [
+    { name: "Dr. Kavita Rao", specialty: "Clinical Dermatology", room: "Room 308" },
+    { name: "Dr. Siddharth Bose", specialty: "Skin & Allergy", room: "Room 310" },
+  ],
+};
+
+function getLocalPlainDateOffset(days = 0) {
+  if (typeof Temporal !== "undefined") {
+    return Temporal.Now.plainDateISO().add({ days }).toString();
+  }
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function formatPlainDateForDisplay(isoDate) {
+  if (!isoDate) return "";
+  if (typeof Temporal !== "undefined") {
+    return Temporal.PlainDate.from(isoDate).toLocaleString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  }
+  const [y, m, d] = isoDate.split("-").map(Number);
+  if (!y || !m || !d) return isoDate;
+  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 const DEFAULT_DEPARTMENTS = [
   {
     id: "Cardiology",
@@ -528,6 +585,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const tokenResultEl = document.getElementById("token-result");
 
   const bookingForm = document.getElementById("booking-form");
+  const bookingDeptSelect = document.getElementById("booking-dept");
+  const bookingDoctorSelect = document.getElementById("booking-doctor");
+  const bookingDateInput = document.getElementById("booking-date");
   const bookingPatientNameInput = document.getElementById("patient-name");
   const bookingPatientPhoneInput = document.getElementById("patient-phone");
   const bookingConfirmationEl = document.getElementById("booking-confirmation");
@@ -733,14 +793,16 @@ document.addEventListener("DOMContentLoaded", () => {
     metaGrid.className = "token-result-meta";
 
     const customInfo = dept.customTokens?.[code];
+    const assignedDoctor = customInfo?.doctor || dept.doctor;
+    const assignedRoom = customInfo?.room || dept.room;
     const metaItems = [
       ["Department", dept.id],
-      ["Doctor & Room", `${dept.doctor} · ${dept.room}`],
+      ["Doctor & Room", `${assignedDoctor} · ${assignedRoom}`],
       ["Patients Ahead", diff <= 0 ? "0" : String(diff)],
       ["Estimated Wait", diff <= 0 ? "0 min" : `~${diff * dept.avgMinutesPerPatient} min`],
     ];
     if (customInfo) {
-      metaItems.push(["Patient", customInfo.patient], ["Slot", customInfo.slot]);
+      metaItems.push(["Patient", customInfo.patient], ["Appointment", customInfo.slot]);
     }
 
     for (const [k, v] of metaItems) {
@@ -861,6 +923,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Dynamic Department -> Doctor Selector & Date Bounds
+  function initBookingDateBounds() {
+    const todayIso = getLocalPlainDateOffset(0);
+    const maxIso = getLocalPlainDateOffset(30);
+    bookingDateInput.min = todayIso;
+    bookingDateInput.max = maxIso;
+    if (!bookingDateInput.value) {
+      bookingDateInput.value = todayIso;
+    }
+  }
+
+  function populateDoctorsForDepartment(departmentName) {
+    const doctors = DEPARTMENT_DOCTORS[departmentName] || [];
+    bookingDoctorSelect.replaceChildren();
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.textContent = doctors.length ? "Choose a doctor" : "Select department first";
+    bookingDoctorSelect.append(placeholder);
+
+    for (const doc of doctors) {
+      const opt = document.createElement("option");
+      opt.value = doc.name;
+      opt.textContent = `${doc.name} (${doc.specialty} · ${doc.room})`;
+      bookingDoctorSelect.append(opt);
+    }
+
+    bookingDoctorSelect.disabled = doctors.length === 0;
+    bookingDoctorSelect.setAttribute("aria-invalid", "false");
+  }
+
+  bookingDeptSelect?.addEventListener("change", () => {
+    populateDoctorsForDepartment(bookingDeptSelect.value);
+  });
+
+  initBookingDateBounds();
+  populateDoctorsForDepartment("");
+
   // Appointment Booking & Token Generation
   bookingForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -869,16 +971,34 @@ document.addEventListener("DOMContentLoaded", () => {
     const formData = new FormData(bookingForm);
     const patientName = String(formData.get("patientName") || "").trim();
     const departmentName = String(formData.get("department") || "");
-    const slot = String(formData.get("slot") || "");
+    const doctorName = String(formData.get("doctor") || "");
+    const appointmentDate = String(formData.get("appointmentDate") || "");
+    const appointmentTime = String(formData.get("appointmentTime") || "");
     const priority = String(formData.get("priority") || "Standard");
 
     const dept = state.departments.find((d) => d.id === departmentName);
     if (!dept) return;
 
+    const selectedDocObj = (DEPARTMENT_DOCTORS[departmentName] || []).find(
+      (d) => d.name === doctorName
+    );
+    const assignedDoctor = selectedDocObj?.name || dept.doctor;
+    const assignedRoom = selectedDocObj?.room || dept.room;
+    const formattedDate = formatPlainDateForDisplay(appointmentDate);
+    const slotSummary = `${formattedDate} · ${appointmentTime}`;
+
     dept.lastIssuedNum += 1;
     const newToken = formatToken(dept.prefix, dept.lastIssuedNum);
     dept.customTokens = dept.customTokens || {};
-    dept.customTokens[newToken] = { patient: patientName, slot, priority };
+    dept.customTokens[newToken] = {
+      patient: patientName,
+      doctor: assignedDoctor,
+      room: assignedRoom,
+      date: appointmentDate,
+      time: appointmentTime,
+      slot: slotSummary,
+      priority,
+    };
     state.lastUpdatedText = `at ${formatTimeNow()}`;
     saveState(state);
 
@@ -899,7 +1019,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const details = document.createElement("p");
     details.style.margin = "0.25rem 0 0.75rem";
     details.style.fontSize = "var(--text-sm)";
-    details.textContent = `${patientName} · ${dept.id} (${dept.doctor}, ${dept.room}) · ${slot} · Est. wait ~${estWait} min.`;
+    details.textContent = `${patientName} · ${dept.id} (${assignedDoctor}, ${assignedRoom}) · ${slotSummary} · Est. wait ~${estWait} min.`;
 
     const trackBtn = document.createElement("button");
     trackBtn.type = "button";
@@ -913,6 +1033,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     bookingConfirmationEl.append(heading, codeEl, details, trackBtn);
     bookingForm.reset();
+    initBookingDateBounds();
+    populateDoctorsForDepartment("");
     prefillBookingFromSession();
     renderAll();
   });

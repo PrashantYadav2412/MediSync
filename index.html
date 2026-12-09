@@ -415,7 +415,73 @@
             <form id="booking-form" class="booking-form-grid" novalidate aria-labelledby="booking-form-heading">
               <h4 id="booking-form-heading" class="visually-hidden">Appointment Booking Form</h4>
 
-              <div class="field span-full">
+              <div class="field">
+                <label for="booking-dept">1. Hospital Department <span aria-hidden="true">*</span></label>
+                <select id="booking-dept" name="department" required data-error="booking-dept-error">
+                  <option value="" disabled selected>Select department</option>
+                  <option value="Cardiology">Cardiology</option>
+                  <option value="Orthopedics">Orthopedics</option>
+                  <option value="Pediatrics">Pediatrics</option>
+                  <option value="General Medicine">General Medicine</option>
+                  <option value="Diagnostics &amp; Lab">Diagnostics &amp; Lab</option>
+                  <option value="Dermatology">Dermatology</option>
+                </select>
+                <div id="booking-dept-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Please choose a hospital department.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="booking-doctor">2. Select Doctor <span aria-hidden="true">*</span></label>
+                <select id="booking-doctor" name="doctor" required disabled data-error="booking-doctor-error">
+                  <option value="" disabled selected>Select department first</option>
+                </select>
+                <div id="booking-doctor-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Please select a doctor for your visit.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="booking-date">3. Appointment Date <span aria-hidden="true">*</span></label>
+                <span id="booking-date-hint" class="hint">Select today or an upcoming clinic day</span>
+                <input
+                  type="date"
+                  id="booking-date"
+                  name="appointmentDate"
+                  required
+                  aria-describedby="booking-date-hint"
+                  data-error="booking-date-error"
+                >
+                <div id="booking-date-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Please choose a valid appointment date.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="booking-time">Appointment Time <span aria-hidden="true">*</span></label>
+                <span id="booking-time-hint" class="hint">Available OPD consultation windows</span>
+                <select
+                  id="booking-time"
+                  name="appointmentTime"
+                  required
+                  aria-describedby="booking-time-hint"
+                  data-error="booking-time-error"
+                >
+                  <option value="" disabled selected>Select time slot</option>
+                  <option value="Immediate Walk-In Queue">Immediate Walk-In Queue</option>
+                  <option value="09:30 AM – 10:00 AM">09:30 AM – 10:00 AM</option>
+                  <option value="10:30 AM – 11:00 AM">10:30 AM – 11:00 AM</option>
+                  <option value="11:30 AM – 12:00 PM">11:30 AM – 12:00 PM</option>
+                  <option value="02:00 PM – 02:30 PM">02:00 PM – 02:30 PM</option>
+                  <option value="03:30 PM – 04:00 PM">03:30 PM – 04:00 PM</option>
+                  <option value="05:00 PM – 05:30 PM">05:00 PM – 05:30 PM</option>
+                </select>
+                <div id="booking-time-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Please select an appointment time.
+                </div>
+              </div>
+
+              <div class="field">
                 <label for="patient-name">Patient Full Name <span aria-hidden="true">*</span></label>
                 <input
                   type="text"
@@ -440,7 +506,7 @@
                   name="patientPhone"
                   autocomplete="tel"
                   inputmode="tel"
-                  pattern="[0-9+\-\s()]{8,18}"
+                  pattern="[0-9+\-\s\(\)]{8,18}"
                   required
                   placeholder="+91 98765 43210"
                   aria-describedby="phone-hint"
@@ -451,38 +517,7 @@
                 </div>
               </div>
 
-              <div class="field">
-                <label for="booking-dept">Department <span aria-hidden="true">*</span></label>
-                <select id="booking-dept" name="department" required data-error="booking-dept-error">
-                  <option value="">Select department</option>
-                  <option value="Cardiology">Cardiology — Dr. Ananya Sharma</option>
-                  <option value="Orthopedics">Orthopedics — Dr. Vikram Nair</option>
-                  <option value="Pediatrics">Pediatrics — Dr. Meera Patel</option>
-                  <option value="General Medicine">General Medicine — Dr. Rohan Verma</option>
-                  <option value="Diagnostics &amp; Lab">Diagnostics &amp; Lab — Bay 03</option>
-                  <option value="Dermatology">Dermatology — Dr. Kavita Rao</option>
-                </select>
-                <div id="booking-dept-error" class="error-msg">
-                  <span role="img" aria-label="Error">⚠</span> Please choose a hospital department.
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="booking-slot">Preferred Time Slot <span aria-hidden="true">*</span></label>
-                <select id="booking-slot" name="slot" required data-error="booking-slot-error">
-                  <option value="">Select time slot</option>
-                  <option value="Immediate Walk-In Queue">Immediate Walk-In Queue</option>
-                  <option value="Today · 02:00 PM – 02:30 PM">Today · 02:00 PM – 02:30 PM</option>
-                  <option value="Today · 03:30 PM – 04:00 PM">Today · 03:30 PM – 04:00 PM</option>
-                  <option value="Tomorrow · 09:30 AM – 10:00 AM">Tomorrow · 09:30 AM – 10:00 AM</option>
-                  <option value="Tomorrow · 11:00 AM – 11:30 AM">Tomorrow · 11:00 AM – 11:30 AM</option>
-                </select>
-                <div id="booking-slot-error" class="error-msg">
-                  <span role="img" aria-label="Error">⚠</span> Please select an appointment slot.
-                </div>
-              </div>
-
-              <div class="field">
+              <div class="field span-full">
                 <label for="visit-priority">Visit Type</label>
                 <select id="visit-priority" name="priority">
                   <option value="Standard">Standard Consultation</option>
@@ -791,7 +826,7 @@
                   name="phone"
                   autocomplete="tel"
                   inputmode="tel"
-                  pattern="[0-9+\-\s()]{8,18}"
+                  pattern="[0-9+\-\s\(\)]{8,18}"
                   required
                   enterkeyhint="next"
                   aria-describedby="reg-phone-hint"

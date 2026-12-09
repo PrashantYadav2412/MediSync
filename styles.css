@@ -1457,6 +1457,13 @@ textarea {
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
+.field select:disabled {
+  background-color: var(--bg-page);
+  color: var(--ink-muted);
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
+}
+
 @media (pointer: coarse) {
   .field input,
   .field select {
