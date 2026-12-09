@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediSync reduces hospital waiting times with digital queue management, live token tracking, and seamless appointment scheduling.">
+  <title>MediSync — Hospital Waiting Management &amp; Live Token Tracking</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Primary Site Header & Adaptive Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="#home" aria-label="MediSync Home">
+        <svg class="site-logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0F766E"/>
+          <rect x="26" y="13" width="12" height="38" rx="4" fill="#FFFFFF"/>
+          <rect x="13" y="26" width="38" height="12" rx="4" fill="#FFFFFF"/>
+          <path d="M10 32h11l4-9 6 18 5-12 3 3h15" stroke="#5EEAD4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="site-logo-text">
+          <span class="site-logo-name">Medi<span>Sync</span></span>
+          <span class="site-logo-tag">Smart Hospital Queue</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#home" aria-current="page" data-nav-link="home">Home</a></li>
+          <li><a href="#about" data-nav-link="about">About</a></li>
+          <li><a href="#services" data-nav-link="services">Services</a></li>
+          <li>
+            <button
+              type="button"
+              class="nav-login-btn"
+              id="nav-login-btn"
+              command="show-modal"
+              commandfor="login-dialog"
+            >
+              Login
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Active Portal Session Bar (Visible after signing in) -->
+  <div class="session-banner" id="session-banner" hidden>
+    <div class="container session-banner-inner">
+      <div class="session-meta">
+        <span class="session-role-badge" id="session-role-badge">Patient Portal</span>
+        <span id="session-user-text">Signed in</span>
+      </div>
+      <div class="session-actions">
+        <a href="#live-queue" class="btn btn-secondary btn-sm">View Live Queue</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         HOME / HERO SECTION
+         ==================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Real-Time OPD &amp; Diagnostic Queue Sync</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-heading">
+            Less Waiting Room Time. <span class="hero-title-accent">Faster, Calmer Care.</span>
+          </h1>
+
+          <p class="hero-description">
+            MediSync connects patients and hospital care teams through digital queue management, live token tracking, and instant appointment scheduling—so every visit stays predictable and stress-free.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#live-queue" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              Track Live Token
+            </a>
+            <a href="#book-appointment" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              Book Appointment
+            </a>
+          </div>
+
+          <div class="hero-trust-row" aria-label="Hospital performance highlights">
+            <div>
+              <span class="trust-stat-value">42%</span>
+              <span class="trust-stat-label">Shorter Avg. Wait Time</span>
+            </div>
+            <div>
+              <span class="trust-stat-value" id="hero-served-count">248</span>
+              <span class="trust-stat-label">Tokens Served Today</span>
+            </div>
+            <div>
+              <span class="trust-stat-value">6 / 6</span>
+              <span class="trust-stat-label">OPD Wings Online</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Hospital Queue Spotlight Card -->
+        <aside class="hero-board-card" aria-label="Live Hospital Queue Preview">
+          <div class="board-card-header">
+            <div>
+              <h2 class="board-card-title">Live OPD Display</h2>
+              <p class="board-card-subtitle" id="hero-last-updated">Synced just now · Wing A &amp; B</p>
+            </div>
+            <span class="status-badge status-ready">
+              <span aria-hidden="true">●</span> Live
+            </span>
+          </div>
+
+          <div class="now-serving-spotlight">
+            <div>
+              <span class="spotlight-label">Now Serving · Cardiology</span>
+              <span class="spotlight-token" id="spotlight-token">C-104</span>
+              <div class="spotlight-meta" id="spotlight-meta">Dr. Ananya Sharma · Room 204</div>
+            </div>
+            <div class="spotlight-wait">
+              <strong id="spotlight-wait">10 min</strong>
+              <span>Est. Avg Wait</span>
+            </div>
+          </div>
+
+          <ul class="mini-queue-list" id="hero-mini-list" aria-label="Next departments in rotation">
+            <li class="mini-queue-item">
+              <div>
+                <span class="mini-queue-dept">Orthopedics</span>
+                <span class="mini-queue-doc">Dr. Vikram Nair · Room 112</span>
+              </div>
+              <span class="mini-queue-token">O-208</span>
+            </li>
+            <li class="mini-queue-item">
+              <div>
+                <span class="mini-queue-dept">Pediatrics</span>
+                <span class="mini-queue-doc">Dr. Meera Patel · Room 105</span>
+              </div>
+              <span class="mini-queue-token">P-312</span>
+            </li>
+            <li class="mini-queue-item">
+              <div>
+                <span class="mini-queue-dept">Diagnostics &amp; Lab</span>
+                <span class="mini-queue-doc">Bay 03 · Phlebotomy</span>
+              </div>
+              <span class="mini-queue-token">D-405</span>
+            </li>
+          </ul>
+
+          <div class="board-card-footer">
+            <span>Privacy-safe token IDs displayed</span>
+            <a href="#live-queue" class="btn btn-ghost btn-sm">Full Queue Board →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LIVE TOKEN TRACKING & DIGITAL QUEUE BOARD
+         ==================================================================== -->
+    <section class="section tracker-section" id="live-queue" aria-labelledby="queue-section-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Live Queue &amp; Token Tracker</span>
+          <h2 class="section-title" id="queue-section-title">Check Your Token Status in Real Time</h2>
+          <p class="section-lead">
+            Enter your digital token number to check patients ahead of you, assigned room, and estimated consultation time—no need to crowd the reception desk.
+          </p>
+        </div>
+
+        <div class="tracker-grid">
+          <!-- Left: Token Lookup Panel -->
+          <div class="panel-card">
+            <h3 class="panel-title">Live Token Lookup</h3>
+            <p class="panel-subtitle">Search any active OPD or diagnostic token.</p>
+
+            <search>
+              <form class="token-search-form" id="token-search-form" novalidate>
+                <div class="field">
+                  <label for="token-query">Token Number</label>
+                  <span id="token-query-hint" class="hint">Example format: C-104, O-209, P-314</span>
+                  <div class="token-input-row">
+                    <input
+                      type="text"
+                      id="token-query"
+                      name="token"
+                      placeholder="e.g. C-106"
+                      autocorrect="off"
+                      autocapitalize="characters"
+                      spellcheck="false"
+                      required
+                      aria-describedby="token-query-hint"
+                      data-error="token-query-error"
+                    >
+                    <button type="submit" class="btn btn-primary">Check</button>
+                  </div>
+                  <div id="token-query-error" class="error-msg">
+                    <span role="img" aria-label="Error">⚠</span> Enter a token number such as C-106.
+                  </div>
+                </div>
+              </form>
+            </search>
+
+            <div class="sample-tokens" aria-label="Sample tokens to try">
+              <span>Quick test:</span>
+              <button type="button" class="sample-chip" data-sample-token="C-104">C-104</button>
+              <button type="button" class="sample-chip" data-sample-token="C-106">C-106</button>
+              <button type="button" class="sample-chip" data-sample-token="O-209">O-209</button>
+              <button type="button" class="sample-chip" data-sample-token="P-314">P-314</button>
+            </div>
+
+            <div class="token-result" id="token-result" role="status" aria-live="polite">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- Right: Live Department Queue Table -->
+          <div class="panel-card">
+            <div class="queue-toolbar">
+              <div>
+                <h3 class="panel-title">Hospital Department Queues</h3>
+                <p class="panel-subtitle" id="queue-sync-status">Live digital queue across 6 outpatient departments.</p>
+              </div>
+              <div class="queue-controls">
+                <label class="visually-hidden" for="dept-filter">Filter department</label>
+                <select id="dept-filter" aria-label="Filter by department" class="btn btn-secondary btn-sm">
+                  <option value="all">All Departments</option>
+                  <option value="Cardiology">Cardiology</option>
+                  <option value="Orthopedics">Orthopedics</option>
+                  <option value="Pediatrics">Pediatrics</option>
+                  <option value="General Medicine">General Medicine</option>
+                  <option value="Diagnostics &amp; Lab">Diagnostics &amp; Lab</option>
+                  <option value="Dermatology">Dermatology</option>
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" id="simulate-advance-btn">
+                  Advance Live Queue
+                </button>
+              </div>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="queue-table-caption" class="table-wrapper">
+              <table class="queue-table">
+                <caption id="queue-table-caption" class="visually-hidden">
+                  Live outpatient department queue showing now serving token, next token, waiting count, estimated wait, and counter status
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Department</th>
+                    <th scope="col">Now Serving</th>
+                    <th scope="col">Next Token</th>
+                    <th scope="col">Waiting</th>
+                    <th scope="col">Est. Wait</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="staff-only-col" id="staff-col-header" hidden>Staff Action</th>
+                  </tr>
+                </thead>
+                <tbody id="queue-table-body">
+                  <!-- Populated dynamically by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SERVICES SECTION & APPOINTMENT BOOKING
+         ==================================================================== -->
+    <section class="section services-section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Our Services</span>
+          <h2 class="section-title" id="services-title">Built to Eliminate Hospital Bottlenecks</h2>
+          <p class="section-lead">
+            Everything patients, doctors, and front-desk teams need to coordinate outpatient visits without paper slips or crowded waiting halls.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Digital Queue Management</h3>
+            <p>
+              Replace manual paper registers with smart virtual queues. Automatically balance patient load across open consultation counters and prioritize senior or urgent cases.
+            </p>
+            <ul class="service-tag-list">
+              <li class="service-tag">Virtual Check-In</li>
+              <li class="service-tag">Priority Triage</li>
+              <li class="service-tag">Multi-Counter Sync</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Live Token Tracking</h3>
+            <p>
+              Patients track their exact queue position, doctor room number, and dynamic wait-time forecast from any smartphone or waiting-area display screen.
+            </p>
+            <ul class="service-tag-list">
+              <li class="service-tag">Real-Time ETA</li>
+              <li class="service-tag">4-Stage Stepper</li>
+              <li class="service-tag">Turn Alerts</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="M9 16l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Appointment Management</h3>
+            <p>
+              Pre-book specialist time slots online and receive an instant digital token before arriving at the hospital, reducing lobby congestion during peak hours.
+            </p>
+            <ul class="service-tag-list">
+              <li class="service-tag">Instant Token Pass</li>
+              <li class="service-tag">Doctor Schedules</li>
+              <li class="service-tag">Zero Double-Booking</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <h3>Department &amp; Staff Console</h3>
+            <p>
+              Dedicated staff controls allow nurses and doctors to call the next patient, pause counters, or insert walk-in emergencies with one click.
+            </p>
+            <ul class="service-tag-list">
+              <li class="service-tag">1-Click Next Call</li>
+              <li class="service-tag">Lab Handoffs</li>
+              <li class="service-tag">Flow Analytics</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Interactive Appointment Booking & Instant Token Generator -->
+        <div class="booking-spotlight" id="book-appointment">
+          <div>
+            <h3>Book an Appointment &amp; Get Your Digital Token</h3>
+            <p>
+              Reserve your consultation slot in seconds. MediSync issues a live queue token immediately so you can arrive right before your turn.
+            </p>
+            <ul class="booking-checklist">
+              <li><span aria-hidden="true">✓</span> Instant token added to the live hospital queue</li>
+              <li><span aria-hidden="true">✓</span> Clear room assignment and estimated wait window</li>
+              <li><span aria-hidden="true">✓</span> Trackable anytime via the Live Token Lookup</li>
+            </ul>
+          </div>
+
+          <div class="booking-form-card">
+            <form id="booking-form" class="booking-form-grid" novalidate aria-labelledby="booking-form-heading">
+              <h4 id="booking-form-heading" class="visually-hidden">Appointment Booking Form</h4>
+
+              <div class="field span-full">
+                <label for="patient-name">Patient Full Name <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="patient-name"
+                  name="patientName"
+                  autocomplete="name"
+                  required
+                  placeholder="Enter patient name"
+                  data-error="patient-name-error"
+                >
+                <div id="patient-name-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Please enter the patient's full name.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="patient-phone">Mobile Number <span aria-hidden="true">*</span></label>
+                <span id="phone-hint" class="hint">10-digit number for SMS alerts</span>
+                <input
+                  type="tel"
+                  id="patient-phone"
+                  name="patientPhone"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  pattern="[0-9+\-\s()]{8,18}"
+                  required
+                  placeholder="+91 98765 43210"
+                  aria-describedby="phone-hint"
+                  data-error="patient-phone-error"
+                >
+                <div id="patient-phone-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Enter a valid phone number (8–18 digits).
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="booking-dept">Department <span aria-hidden="true">*</span></label>
+                <select id="booking-dept" name="department" required data-error="booking-dept-error">
+                  <option value="">Select department</option>
+                  <option value="Cardiology">Cardiology — Dr. Ananya Sharma</option>
+                  <option value="Orthopedics">Orthopedics — Dr. Vikram Nair</option>
+                  <option value="Pediatrics">Pediatrics — Dr. Meera Patel</option>
+                  <option value="General Medicine">General Medicine — Dr. Rohan Verma</option>
+                  <option value="Diagnostics &amp; Lab">Diagnostics &amp; Lab — Bay 03</option>
+                  <option value="Dermatology">Dermatology — Dr. Kavita Rao</option>
+                </select>
+                <div id="booking-dept-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Please choose a hospital department.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="booking-slot">Preferred Time Slot <span aria-hidden="true">*</span></label>
+                <select id="booking-slot" name="slot" required data-error="booking-slot-error">
+                  <option value="">Select time slot</option>
+                  <option value="Immediate Walk-In Queue">Immediate Walk-In Queue</option>
+                  <option value="Today · 02:00 PM – 02:30 PM">Today · 02:00 PM – 02:30 PM</option>
+                  <option value="Today · 03:30 PM – 04:00 PM">Today · 03:30 PM – 04:00 PM</option>
+                  <option value="Tomorrow · 09:30 AM – 10:00 AM">Tomorrow · 09:30 AM – 10:00 AM</option>
+                  <option value="Tomorrow · 11:00 AM – 11:30 AM">Tomorrow · 11:00 AM – 11:30 AM</option>
+                </select>
+                <div id="booking-slot-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Please select an appointment slot.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="visit-priority">Visit Type</label>
+                <select id="visit-priority" name="priority">
+                  <option value="Standard">Standard Consultation</option>
+                  <option value="Senior Citizen">Senior Citizen Priority</option>
+                  <option value="Follow-Up">Follow-Up Review</option>
+                </select>
+              </div>
+
+              <div class="span-full">
+                <button type="submit" class="btn btn-primary" style="inline-size: 100%;">
+                  Confirm Appointment &amp; Issue Token
+                </button>
+              </div>
+            </form>
+
+            <div class="token-pass-card" id="booking-confirmation" role="status" aria-live="polite" hidden>
+              <!-- Populated dynamically when appointment is booked -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT SECTION
+         ==================================================================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div>
+          <span class="section-eyebrow">About MediSync</span>
+          <h2 class="section-title" id="about-title">Transforming Hospital Waiting Rooms Into Calm Experiences</h2>
+          <p class="section-lead">
+            Long, unpredictable hospital queues increase patient anxiety, overcrowd lobbies, and strain clinical staff. MediSync was designed to synchronize every step of the outpatient journey.
+          </p>
+          <p style="color: var(--ink-secondary); margin-block-start: 1rem;">
+            By combining digital check-in, transparent live token tracking, and real-time doctor counter synchronization, hospitals reduce lobby congestion while keeping patients informed at every moment—on mobile or lobby screens—with privacy-safe token IDs.
+          </p>
+
+          <div class="about-metrics">
+            <div class="metric-box">
+              <strong>42%</strong>
+              <span>Reduction in perceived waiting room crowding</span>
+            </div>
+            <div class="metric-box">
+              <strong>98.4%</strong>
+              <span>Real-time token prediction accuracy</span>
+            </div>
+            <div class="metric-box">
+              <strong>100%</strong>
+              <span>Privacy-masked patient token displays</span>
+            </div>
+            <div class="metric-box">
+              <strong>24/7</strong>
+              <span>Synced OPD &amp; diagnostic desk readiness</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="panel-title" style="margin-block-end: 1rem;">How MediSync Works</h3>
+          <ol class="workflow-steps">
+            <li class="workflow-step">
+              <div class="step-number" aria-hidden="true">1</div>
+              <div>
+                <h3>Book Online or Check In Digitally</h3>
+                <p>Patients reserve an appointment slot online or scan at reception to receive an instant digital token mapped to the right specialist and room.</p>
+              </div>
+            </li>
+            <li class="workflow-step">
+              <div class="step-number" aria-hidden="true">2</div>
+              <div>
+                <h3>Track Live Token Progress Anywhere</h3>
+                <p>Watch live department queues update in real time—seeing patients ahead, current consultation token, and estimated wait minutes from your phone.</p>
+              </div>
+            </li>
+            <li class="workflow-step">
+              <div class="step-number" aria-hidden="true">3</div>
+              <div>
+                <h3>Walk In Right On Time</h3>
+                <p>Staff advance the queue with a single click, automatically moving the next patient into consultation and eliminating idle room gaps.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Medi<span>Sync</span></div>
+          <p style="font-size: var(--text-sm); margin-block: 0.75rem 0; max-inline-size: 20rem;">
+            Modern hospital waiting management platform for digital queue orchestration, live token tracking, and seamless patient scheduling.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><button type="button" command="show-modal" commandfor="login-dialog" id="footer-login-btn">Login</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Core Capabilities</h2>
+          <ul class="footer-links">
+            <li><a href="#live-queue">Live Token Tracker</a></li>
+            <li><a href="#live-queue">OPD Queue Board</a></li>
+            <li><a href="#book-appointment">Book Appointment</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Hospital Helpdesk</h2>
+          <ul class="footer-links">
+            <li>OPD Desk: +91 1800-419-2400</li>
+            <li>Emergency Triage: Open 24/7</li>
+            <li>support@medisync.health</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 MediSync Healthcare Systems. All rights reserved.</span>
+        <span>Designed for calm, accessible clinical workflows.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       LOGIN MODAL DIALOG (Native <dialog closedby="any"> + accessible form)
+       ====================================================================== -->
+  <dialog id="login-dialog" class="app-dialog" closedby="any" aria-labelledby="login-dialog-title">
+    <div class="dialog-header">
+      <h1 id="login-dialog-title">Sign in to MediSync</h1>
+      <button
+        type="button"
+        class="dialog-close-btn"
+        command="close"
+        commandfor="login-dialog"
+        aria-label="Close login dialog"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <div class="demo-box">
+        <span>Quickly test Patient or Staff queue controls:</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="fill-demo-btn">
+          Fill Demo Credentials
+        </button>
+      </div>
+
+      <form id="login-form" method="post" novalidate aria-labelledby="login-dialog-title">
+        <div style="display: grid; gap: 1rem;">
+          <fieldset class="role-fieldset">
+            <legend>Portal Role</legend>
+            <div class="role-options">
+              <label class="role-option">
+                <input type="radio" name="role" value="patient" checked>
+                <span>Patient Portal</span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="staff">
+                <span>Hospital Staff / Doctor</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="login-email">Email Address <span aria-hidden="true">*</span></label>
+            <span id="login-email-hint" class="hint">Format: name@medisync.health</span>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              autocomplete="username"
+              spellcheck="false"
+              required
+              autofocus
+              enterkeyhint="next"
+              aria-describedby="login-email-hint"
+              data-error="login-email-error"
+              placeholder="patient@medisync.health"
+            >
+            <div id="login-email-error" class="error-msg">
+              <span role="img" aria-label="Error">⚠</span> Enter an email address in the format name@example.com.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password <span aria-hidden="true">*</span></label>
+            <span id="login-password-hint" class="hint">Minimum 6 characters</span>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                autocomplete="current-password"
+                minlength="6"
+                required
+                enterkeyhint="done"
+                aria-describedby="login-password-hint"
+                data-error="login-password-error"
+                placeholder="Enter password"
+              >
+              <button
+                type="button"
+                id="toggle-password-btn"
+                class="password-toggle"
+                aria-pressed="false"
+                aria-label="Show password"
+                aria-describedby="toggle-pw-warning"
+              >
+                Show
+              </button>
+            </div>
+            <span id="toggle-pw-warning" class="visually-hidden">Warning: this will display your password on the screen.</span>
+            <div id="login-password-error" class="error-msg">
+              <span role="img" aria-label="Error">⚠</span> Password must be at least 6 characters long.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="inline-size: 100%;">
+            Sign In
+          </button>
+        </div>
+      </form>
+
+      <div class="dialog-footer-links">
+        <span>Staff login unlocks live Call Next Token controls.</span>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
