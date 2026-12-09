@@ -330,6 +330,16 @@ function initFormValidation() {
 // ==========================================================================
 const STORAGE_QUEUE_KEY = "medisync_queue_v1";
 const STORAGE_SESSION_KEY = "medisync_session_v1";
+const STORAGE_PATIENTS_KEY = "medisync_patients_v1";
+
+const DEFAULT_PATIENTS = [
+  {
+    name: "Ananya Verma",
+    phone: "+91 98765 43210",
+    email: "ananya.patient@medisync.health",
+    password: "MediSync2026!",
+  },
+];
 
 const DEFAULT_DEPARTMENTS = [
   {
@@ -447,6 +457,38 @@ function saveSession(session) {
   }
 }
 
+function loadPatients() {
+  try {
+    const raw = localStorage.getItem(STORAGE_PATIENTS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) return parsed;
+    }
+  } catch {
+    // Fallback to defaults
+  }
+  return structuredClone(DEFAULT_PATIENTS);
+}
+
+function savePatients(patients) {
+  try {
+    localStorage.setItem(STORAGE_PATIENTS_KEY, JSON.stringify(patients));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function setupPasswordToggle(button, input) {
+  if (!button || !input) return;
+  button.addEventListener("click", () => {
+    const showing = input.type === "text";
+    input.type = showing ? "password" : "text";
+    button.setAttribute("aria-pressed", String(!showing));
+    button.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+    button.textContent = showing ? "Show" : "Hide";
+  });
+}
+
 const formatToken = (prefix, num) => `${prefix}-${num}`;
 
 function getStatusBadgeInfo(dept) {
@@ -464,6 +506,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const validator = initFormValidation();
 
   const state = loadState();
+  const patients = loadPatients();
   let session = loadSession();
   let activeLookupToken = "C-106";
 
@@ -485,15 +528,33 @@ document.addEventListener("DOMContentLoaded", () => {
   const tokenResultEl = document.getElementById("token-result");
 
   const bookingForm = document.getElementById("booking-form");
+  const bookingPatientNameInput = document.getElementById("patient-name");
+  const bookingPatientPhoneInput = document.getElementById("patient-phone");
   const bookingConfirmationEl = document.getElementById("booking-confirmation");
+  const openRegisterBtn = document.getElementById("open-register-btn");
 
   const loginDialog = document.getElementById("login-dialog");
+  const loginDialogTitle = document.getElementById("login-dialog-title");
+  const tabSignin = document.getElementById("tab-signin");
+  const tabRegister = document.getElementById("tab-register");
+  const panelSignin = document.getElementById("panel-signin");
+  const panelRegister = document.getElementById("panel-register");
+  const switchToRegisterBtn = document.getElementById("switch-to-register-btn");
+  const switchToSigninBtn = document.getElementById("switch-to-signin-btn");
+
   const loginForm = document.getElementById("login-form");
+  const loginAuthAlert = document.getElementById("login-auth-alert");
   const navLoginBtn = document.getElementById("nav-login-btn");
   const fillDemoBtn = document.getElementById("fill-demo-btn");
   const togglePwBtn = document.getElementById("toggle-password-btn");
   const loginPwInput = document.getElementById("login-password");
   const loginEmailInput = document.getElementById("login-email");
+
+  const registerForm = document.getElementById("register-form");
+  const registerAuthAlert = document.getElementById("register-auth-alert");
+  const regNameInput = document.getElementById("reg-name");
+  const regTogglePwBtn = document.getElementById("reg-toggle-password-btn");
+  const regPwInput = document.getElementById("reg-password");
 
   const sessionBanner = document.getElementById("session-banner");
   const sessionRoleBadge = document.getElementById("session-role-badge");
@@ -746,13 +807,27 @@ document.addEventListener("DOMContentLoaded", () => {
     renderAll();
   }
 
+  function prefillBookingFromSession() {
+    if (session?.role === "patient") {
+      if (session.name && !bookingPatientNameInput.value.trim()) {
+        bookingPatientNameInput.value = session.name;
+      }
+      if (session.phone && !bookingPatientPhoneInput.value.trim()) {
+        bookingPatientPhoneInput.value = session.phone;
+      }
+    }
+  }
+
   function renderSessionUI() {
     if (session) {
       sessionBanner.hidden = false;
       sessionRoleBadge.textContent =
         session.role === "staff" ? "Hospital Staff / Doctor" : "Patient Portal";
-      sessionUserText.textContent = `Signed in as ${session.email}`;
+      sessionUserText.textContent = session.name
+        ? `Signed in as ${session.name} (${session.email})`
+        : `Signed in as ${session.email}`;
       navLoginBtn.textContent = session.role === "staff" ? "Staff Portal" : "My Account";
+      prefillBookingFromSession();
     } else {
       sessionBanner.hidden = true;
       navLoginBtn.textContent = "Login";
@@ -838,19 +913,76 @@ document.addEventListener("DOMContentLoaded", () => {
 
     bookingConfirmationEl.append(heading, codeEl, details, trackBtn);
     bookingForm.reset();
+    prefillBookingFromSession();
     renderAll();
   });
 
-  // Login Modal Controls
-  togglePwBtn.addEventListener("click", () => {
-    const showing = loginPwInput.type === "text";
-    loginPwInput.type = showing ? "password" : "text";
-    togglePwBtn.setAttribute("aria-pressed", String(!showing));
-    togglePwBtn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
-    togglePwBtn.textContent = showing ? "Show" : "Hide";
+  // Auth Dialog Tabs & Account Flows
+  const setAuthAlert = (el, msg) => {
+    if (!el) return;
+    if (msg) {
+      el.textContent = msg;
+      el.hidden = false;
+    } else {
+      el.textContent = "";
+      el.hidden = true;
+    }
+  };
+
+  function switchAuthTab(mode, { focusField = false } = {}) {
+    const isRegister = mode === "register";
+    tabSignin.setAttribute("aria-selected", String(!isRegister));
+    tabSignin.tabIndex = isRegister ? -1 : 0;
+    tabRegister.setAttribute("aria-selected", String(isRegister));
+    tabRegister.tabIndex = isRegister ? 0 : -1;
+
+    panelSignin.hidden = isRegister;
+    panelRegister.hidden = !isRegister;
+    loginDialogTitle.textContent = isRegister ? "Patient Registration" : "Sign in to MediSync";
+    setAuthAlert(loginAuthAlert, "");
+    setAuthAlert(registerAuthAlert, "");
+
+    if (focusField) {
+      (isRegister ? regNameInput : loginEmailInput)?.focus();
+    }
+  }
+
+  tabSignin?.addEventListener("click", () => switchAuthTab("signin"));
+  tabRegister?.addEventListener("click", () => switchAuthTab("register"));
+  switchToRegisterBtn?.addEventListener("click", () => switchAuthTab("register", { focusField: true }));
+  switchToSigninBtn?.addEventListener("click", () => switchAuthTab("signin", { focusField: true }));
+
+  const authTabs = [tabSignin, tabRegister].filter(Boolean);
+  authTabs.forEach((tab, idx) => {
+    tab.addEventListener("keydown", (e) => {
+      let nextIdx = null;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % authTabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + authTabs.length) % authTabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = authTabs.length - 1;
+      if (nextIdx !== null) {
+        e.preventDefault();
+        const nextTab = authTabs[nextIdx];
+        switchAuthTab(nextTab === tabRegister ? "register" : "signin");
+        nextTab.focus();
+      }
+    });
   });
 
+  openRegisterBtn?.addEventListener("click", () => {
+    switchAuthTab("register");
+    if (!loginDialog.open) loginDialog.showModal();
+    regNameInput?.focus();
+  });
+
+  navLoginBtn?.addEventListener("click", () => switchAuthTab("signin"));
+  document.getElementById("footer-login-btn")?.addEventListener("click", () => switchAuthTab("signin"));
+
+  setupPasswordToggle(togglePwBtn, loginPwInput);
+  setupPasswordToggle(regTogglePwBtn, regPwInput);
+
   fillDemoBtn.addEventListener("click", () => {
+    setAuthAlert(loginAuthAlert, "");
     const selectedRole =
       loginForm.querySelector('input[name="role"]:checked')?.value || "patient";
     loginEmailInput.value =
@@ -862,21 +994,78 @@ document.addEventListener("DOMContentLoaded", () => {
 
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    setAuthAlert(loginAuthAlert, "");
     if (!validator.validateForm(loginForm)) return;
 
     const data = new FormData(loginForm);
-    session = {
-      email: String(data.get("email") || "").trim(),
-      role: String(data.get("role") || "patient"),
-    };
+    const email = String(data.get("email") || "").trim().toLowerCase();
+    const password = String(data.get("password") || "");
+    const role = String(data.get("role") || "patient");
+
+    if (role === "patient") {
+      const account = patients.find((p) => p.email.toLowerCase() === email);
+      if (!account) {
+        setAuthAlert(
+          loginAuthAlert,
+          "No patient account found for this email. Switch to Patient Register to create one, or use Demo Credentials."
+        );
+        loginEmailInput.focus();
+        return;
+      }
+      if (account.password !== password) {
+        setAuthAlert(
+          loginAuthAlert,
+          "Incorrect password for this patient account. Please try again or use Demo Credentials."
+        );
+        loginPwInput.focus();
+        return;
+      }
+      session = { email: account.email, name: account.name, phone: account.phone, role: "patient" };
+    } else {
+      session = { email, name: "Dr. Ananya Sharma", role: "staff" };
+    }
+
     saveSession(session);
     renderSessionUI();
     loginDialog.close("signed-in");
     loginForm.reset();
   });
 
+  registerForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    setAuthAlert(registerAuthAlert, "");
+    if (!validator.validateForm(registerForm)) return;
+
+    const data = new FormData(registerForm);
+    const name = String(data.get("fullName") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    const email = String(data.get("email") || "").trim().toLowerCase();
+    const password = String(data.get("password") || "");
+
+    const exists = patients.some((p) => p.email.toLowerCase() === email);
+    if (exists) {
+      setAuthAlert(
+        registerAuthAlert,
+        "A patient account with this email already exists. Please sign in instead."
+      );
+      return;
+    }
+
+    const newPatient = { name, phone, email, password };
+    patients.push(newPatient);
+    savePatients(patients);
+
+    session = { email, name, phone, role: "patient" };
+    saveSession(session);
+    renderSessionUI();
+    loginDialog.close("registered");
+    registerForm.reset();
+  });
+
   loginDialog.addEventListener("close", () => {
     loginDialog.returnValue = "";
+    setAuthAlert(loginAuthAlert, "");
+    setAuthAlert(registerAuthAlert, "");
   });
 
   logoutBtn.addEventListener("click", () => {

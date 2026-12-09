@@ -403,6 +403,12 @@
               <li><span aria-hidden="true">✓</span> Clear room assignment and estimated wait window</li>
               <li><span aria-hidden="true">✓</span> Trackable anytime via the Live Token Lookup</li>
             </ul>
+            <div style="margin-block-start: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+              <button type="button" class="btn btn-secondary btn-sm" id="open-register-btn">
+                New Patient? Register Account
+              </button>
+              <span style="font-size: var(--text-xs); color: #cbd5e1;">Auto-fills future bookings &amp; saves your tokens</span>
+            </div>
           </div>
 
           <div class="booking-form-card">
@@ -615,7 +621,7 @@
   </footer>
 
   <!-- ======================================================================
-       LOGIN MODAL DIALOG (Native <dialog closedby="any"> + accessible form)
+       LOGIN & PATIENT REGISTRATION MODAL DIALOG
        ====================================================================== -->
   <dialog id="login-dialog" class="app-dialog" closedby="any" aria-labelledby="login-dialog-title">
     <div class="dialog-header">
@@ -625,98 +631,244 @@
         class="dialog-close-btn"
         command="close"
         commandfor="login-dialog"
-        aria-label="Close login dialog"
+        aria-label="Close account dialog"
       >
         &times;
       </button>
     </div>
 
     <div class="dialog-body">
-      <div class="demo-box">
-        <span>Quickly test Patient or Staff queue controls:</span>
-        <button type="button" class="btn btn-secondary btn-sm" id="fill-demo-btn">
-          Fill Demo Credentials
+      <div class="auth-tabs" role="tablist" aria-label="Account access options">
+        <button
+          type="button"
+          role="tab"
+          id="tab-signin"
+          class="auth-tab"
+          aria-selected="true"
+          tabindex="0"
+        >
+          Sign In
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-register"
+          class="auth-tab"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Patient Register
         </button>
       </div>
 
-      <form id="login-form" method="post" novalidate aria-labelledby="login-dialog-title">
-        <div style="display: grid; gap: 1rem;">
-          <fieldset class="role-fieldset">
-            <legend>Portal Role</legend>
-            <div class="role-options">
-              <label class="role-option">
-                <input type="radio" name="role" value="patient" checked>
-                <span>Patient Portal</span>
-              </label>
-              <label class="role-option">
-                <input type="radio" name="role" value="staff">
-                <span>Hospital Staff / Doctor</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="field">
-            <label for="login-email">Email Address <span aria-hidden="true">*</span></label>
-            <span id="login-email-hint" class="hint">Format: name@medisync.health</span>
-            <input
-              type="email"
-              id="login-email"
-              name="email"
-              autocomplete="username"
-              spellcheck="false"
-              required
-              autofocus
-              enterkeyhint="next"
-              aria-describedby="login-email-hint"
-              data-error="login-email-error"
-              placeholder="patient@medisync.health"
-            >
-            <div id="login-email-error" class="error-msg">
-              <span role="img" aria-label="Error">⚠</span> Enter an email address in the format name@example.com.
-            </div>
+      <!-- Panel 1: Sign In -->
+      <div id="panel-signin" role="tabpanel" aria-labelledby="tab-signin" class="auth-panel">
+        <div class="auth-panel-inner">
+          <div class="demo-box">
+            <span>Quickly test Patient or Staff queue controls:</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="fill-demo-btn">
+              Fill Demo Credentials
+            </button>
           </div>
 
-          <div class="field">
-            <label for="login-password">Password <span aria-hidden="true">*</span></label>
-            <span id="login-password-hint" class="hint">Minimum 6 characters</span>
-            <div class="password-wrap">
-              <input
-                type="password"
-                id="login-password"
-                name="password"
-                autocomplete="current-password"
-                minlength="6"
-                required
-                enterkeyhint="done"
-                aria-describedby="login-password-hint"
-                data-error="login-password-error"
-                placeholder="Enter password"
-              >
-              <button
-                type="button"
-                id="toggle-password-btn"
-                class="password-toggle"
-                aria-pressed="false"
-                aria-label="Show password"
-                aria-describedby="toggle-pw-warning"
-              >
-                Show
+          <div id="login-auth-alert" class="auth-alert" role="alert" hidden></div>
+
+          <form id="login-form" method="post" novalidate aria-labelledby="tab-signin">
+            <div style="display: grid; gap: 1rem;">
+              <fieldset class="role-fieldset">
+                <legend>Portal Role</legend>
+                <div class="role-options">
+                  <label class="role-option">
+                    <input type="radio" name="role" value="patient" checked>
+                    <span>Patient Portal</span>
+                  </label>
+                  <label class="role-option">
+                    <input type="radio" name="role" value="staff">
+                    <span>Hospital Staff / Doctor</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="login-email">Email Address <span aria-hidden="true">*</span></label>
+                <span id="login-email-hint" class="hint">Format: name@medisync.health</span>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  autocomplete="username"
+                  spellcheck="false"
+                  required
+                  autofocus
+                  enterkeyhint="next"
+                  aria-describedby="login-email-hint"
+                  data-error="login-email-error"
+                  placeholder="patient@medisync.health"
+                >
+                <div id="login-email-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Enter an email address in the format name@example.com.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="login-password">Password <span aria-hidden="true">*</span></label>
+                <span id="login-password-hint" class="hint">Minimum 6 characters</span>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="login-password"
+                    name="password"
+                    autocomplete="current-password"
+                    minlength="6"
+                    required
+                    enterkeyhint="done"
+                    aria-describedby="login-password-hint"
+                    data-error="login-password-error"
+                    placeholder="Enter password"
+                  >
+                  <button
+                    type="button"
+                    id="toggle-password-btn"
+                    class="password-toggle"
+                    aria-pressed="false"
+                    aria-label="Show password"
+                    aria-describedby="toggle-pw-warning"
+                  >
+                    Show
+                  </button>
+                </div>
+                <span id="toggle-pw-warning" class="visually-hidden">Warning: this will display your password on the screen.</span>
+                <div id="login-password-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Password must be at least 6 characters long.
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="inline-size: 100%;">
+                Sign In
               </button>
             </div>
-            <span id="toggle-pw-warning" class="visually-hidden">Warning: this will display your password on the screen.</span>
-            <div id="login-password-error" class="error-msg">
-              <span role="img" aria-label="Error">⚠</span> Password must be at least 6 characters long.
-            </div>
+          </form>
+
+          <div class="dialog-footer-links">
+            <span>New patient?</span>
+            <button type="button" class="text-link-btn" id="switch-to-register-btn">
+              Create a patient account
+            </button>
           </div>
-
-          <button type="submit" class="btn btn-primary" style="inline-size: 100%;">
-            Sign In
-          </button>
         </div>
-      </form>
+      </div>
 
-      <div class="dialog-footer-links">
-        <span>Staff login unlocks live Call Next Token controls.</span>
+      <!-- Panel 2: Simple Patient Registration -->
+      <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" class="auth-panel" hidden>
+        <div class="auth-panel-inner">
+          <div id="register-auth-alert" class="auth-alert" role="alert" hidden></div>
+
+          <form id="register-form" method="post" novalidate aria-labelledby="tab-register">
+            <div style="display: grid; gap: 0.95rem;">
+              <div class="field">
+                <label for="reg-name">Full Name <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="reg-name"
+                  name="fullName"
+                  autocomplete="name"
+                  required
+                  enterkeyhint="next"
+                  data-error="reg-name-error"
+                  placeholder="Enter your full name"
+                >
+                <div id="reg-name-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Please enter your full name.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reg-phone">Phone Number <span aria-hidden="true">*</span></label>
+                <span id="reg-phone-hint" class="hint">Used for live token &amp; appointment SMS alerts</span>
+                <input
+                  type="tel"
+                  id="reg-phone"
+                  name="phone"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  pattern="[0-9+\-\s()]{8,18}"
+                  required
+                  enterkeyhint="next"
+                  aria-describedby="reg-phone-hint"
+                  data-error="reg-phone-error"
+                  placeholder="+91 98765 43210"
+                >
+                <div id="reg-phone-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Enter a valid phone number (8–18 digits).
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reg-email">Email Address <span aria-hidden="true">*</span></label>
+                <span id="reg-email-hint" class="hint">Format: you@example.com</span>
+                <input
+                  type="email"
+                  id="reg-email"
+                  name="email"
+                  autocomplete="username"
+                  spellcheck="false"
+                  required
+                  enterkeyhint="next"
+                  aria-describedby="reg-email-hint"
+                  data-error="reg-email-error"
+                  placeholder="you@example.com"
+                >
+                <div id="reg-email-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Enter an email address in the format you@example.com.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reg-password">Create Password <span aria-hidden="true">*</span></label>
+                <span id="reg-password-hint" class="hint">At least 6 characters</span>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="reg-password"
+                    name="password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                    enterkeyhint="done"
+                    aria-describedby="reg-password-hint"
+                    data-error="reg-password-error"
+                    placeholder="Create a password"
+                  >
+                  <button
+                    type="button"
+                    id="reg-toggle-password-btn"
+                    class="password-toggle"
+                    aria-pressed="false"
+                    aria-label="Show password"
+                    aria-describedby="reg-toggle-pw-warning"
+                  >
+                    Show
+                  </button>
+                </div>
+                <span id="reg-toggle-pw-warning" class="visually-hidden">Warning: this will display your password on the screen.</span>
+                <div id="reg-password-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Password must be at least 6 characters long.
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="inline-size: 100%;">
+                Create Patient Account
+              </button>
+            </div>
+          </form>
+
+          <div class="dialog-footer-links">
+            <span>Already registered?</span>
+            <button type="button" class="text-link-btn" id="switch-to-signin-btn">
+              Sign in instead
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </dialog>

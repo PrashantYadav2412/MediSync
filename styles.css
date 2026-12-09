@@ -1617,6 +1617,85 @@ dialog::backdrop {
   gap: 1.15rem;
 }
 
+/* Auth Tabs inside Login / Register Dialog */
+.auth-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.auth-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-block-size: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.auth-tab:hover {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+}
+
+.auth-tab[aria-selected="true"] {
+  color: var(--brand-primary-hover);
+}
+
+.auth-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  border-block-end: 3px solid var(--brand-primary);
+}
+
+.auth-panel[hidden] {
+  display: none;
+}
+
+.auth-panel-inner {
+  display: grid;
+  gap: 1.1rem;
+  padding-block-start: 0.25rem;
+}
+
+.auth-alert {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--status-urgent-border);
+  background-color: var(--status-urgent-bg);
+  color: var(--status-urgent-ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.auth-alert[hidden] {
+  display: none;
+}
+
+.text-link-btn {
+  background: none;
+  border: 0;
+  padding: 0.2rem 0.35rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--brand-primary-hover);
+  text-decoration: underline;
+  cursor: pointer;
+  border-radius: 0.25rem;
+}
+
+.text-link-btn:hover {
+  color: var(--brand-primary);
+  background-color: var(--bg-subtle);
+}
+
 .demo-box {
   padding: 0.85rem 1rem;
   border-radius: var(--radius-sm);
