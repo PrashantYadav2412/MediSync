@@ -75,6 +75,7 @@
       </div>
       <div class="session-actions">
         <a href="#live-queue" class="btn btn-secondary btn-sm">View Live Queue</a>
+        <a href="#doctor-dashboard" class="btn btn-secondary btn-sm" id="session-doctor-link" hidden>Doctor Dashboard</a>
         <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">Sign Out</button>
       </div>
     </div>
@@ -197,11 +198,48 @@
     <section class="section tracker-section" id="live-queue" aria-labelledby="queue-section-title">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Live Queue &amp; Token Tracker</span>
-          <h2 class="section-title" id="queue-section-title">Check Your Token Status in Real Time</h2>
+          <span class="section-eyebrow">Digital Token System &amp; Live Queue</span>
+          <h2 class="section-title" id="queue-section-title">Generate &amp; Track Your Digital Token</h2>
           <p class="section-lead">
-            Enter your digital token number to check patients ahead of you, assigned room, and estimated consultation time—no need to crowd the reception desk.
+            Generate a unique digital token, view the current token number being served, and monitor your exact position in the queue in real time.
           </p>
+        </div>
+
+        <!-- Digital Token System 3-Part Strip -->
+        <div class="token-system-strip" aria-label="Digital Token System overview">
+          <div class="dts-card dts-card-generator">
+            <span class="dts-label">1. Generate Unique Token</span>
+            <form id="quick-token-form" class="dts-gen-form" novalidate>
+              <label for="quick-token-dept" class="visually-hidden">Department for instant token</label>
+              <select id="quick-token-dept" name="department" aria-label="Select department for quick token">
+                <option value="Cardiology">Cardiology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Diagnostics &amp; Lab">Diagnostics &amp; Lab</option>
+                <option value="Dermatology">Dermatology</option>
+              </select>
+              <button type="submit" class="btn btn-primary btn-sm" id="generate-token-btn">
+                Generate Token
+              </button>
+            </form>
+            <span class="dts-subtext" id="dts-generated-note">Instant unique walk-in token</span>
+          </div>
+
+          <div class="dts-card dts-card-current">
+            <span class="dts-label">2. Current Token Number</span>
+            <strong class="dts-value dts-mono" id="dts-current-token">C-104</strong>
+            <span class="dts-subtext" id="dts-current-dept">Now serving · Cardiology (Room 204)</span>
+          </div>
+
+          <div class="dts-card dts-card-position">
+            <span class="dts-label">3. Your Queue Position</span>
+            <div class="dts-position-row">
+              <strong class="dts-value" id="dts-queue-position">#2 in Queue</strong>
+              <span class="token-pill" id="dts-your-token">C-106</span>
+            </div>
+            <span class="dts-subtext" id="dts-position-meta">2 patients ahead · Est. ~18 min</span>
+          </div>
         </div>
 
         <div class="tracker-grid">
@@ -255,7 +293,7 @@
             <div class="queue-toolbar">
               <div>
                 <h3 class="panel-title">Hospital Department Queues</h3>
-                <p class="panel-subtitle" id="queue-sync-status">Live digital queue across 6 outpatient departments.</p>
+                <p class="panel-subtitle" id="queue-sync-status">Auto-updating every 12s · Next sync in 12s</p>
               </div>
               <div class="queue-controls">
                 <label class="visually-hidden" for="dept-filter">Filter department</label>
@@ -268,8 +306,17 @@
                   <option value="Diagnostics &amp; Lab">Diagnostics &amp; Lab</option>
                   <option value="Dermatology">Dermatology</option>
                 </select>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm auto-sync-toggle"
+                  id="auto-sync-btn"
+                  aria-pressed="true"
+                >
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>Auto-Update: ON</span>
+                </button>
                 <button type="button" class="btn btn-secondary btn-sm" id="simulate-advance-btn">
-                  Advance Live Queue
+                  Advance Now
                 </button>
               </div>
             </div>
@@ -291,6 +338,148 @@
                   </tr>
                 </thead>
                 <tbody id="queue-table-body">
+                  <!-- Populated dynamically by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DOCTOR DASHBOARD (Patient List, Appointments, Call Next, Status)
+         ==================================================================== -->
+    <section class="section doctor-section" id="doctor-dashboard" aria-labelledby="doctor-dashboard-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Doctor &amp; Clinical Staff Portal</span>
+          <h2 class="section-title" id="doctor-dashboard-title">Doctor Dashboard</h2>
+          <p class="section-lead">
+            View the outpatient list, manage scheduled appointments, call the next patient in queue, and update consultation statuses in real time.
+          </p>
+        </div>
+
+        <!-- Locked Prompt (shown when not signed in as Doctor / Staff) -->
+        <div class="panel-card doctor-locked-card" id="doctor-locked-card">
+          <div>
+            <h3 class="panel-title">Doctor Sign-In Required for Clinical Queue Controls</h3>
+            <p class="panel-subtitle" style="margin-block-end: 0;">
+              Sign in as a Hospital Staff / Doctor to view patient names, reschedule appointments, call next tokens, and update visit statuses.
+            </p>
+          </div>
+          <div class="doctor-locked-actions">
+            <button type="button" class="btn btn-primary" id="demo-doctor-btn">
+              Open Demo Doctor Dashboard
+            </button>
+            <button type="button" class="btn btn-secondary" id="open-staff-login-btn">
+              Sign In with Credentials
+            </button>
+          </div>
+        </div>
+
+        <!-- Unlocked Doctor Workspace -->
+        <div id="doctor-workspace" class="doctor-workspace" hidden>
+          <!-- KPI Summary Cards -->
+          <div class="doctor-kpi-grid" aria-label="Doctor queue summary">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Patients</span>
+              <strong class="kpi-value" id="doc-kpi-total">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Waiting</span>
+              <strong class="kpi-value" id="doc-kpi-waiting">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">In Consultation</span>
+              <strong class="kpi-value" id="doc-kpi-serving">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Completed</span>
+              <strong class="kpi-value" id="doc-kpi-completed">0</strong>
+            </div>
+          </div>
+
+          <!-- Call Next Patient Bar -->
+          <div class="panel-card doctor-call-bar">
+            <div class="doctor-call-info">
+              <h3 class="panel-title">Call Next Patient</h3>
+              <p class="panel-subtitle" id="doc-call-status" role="status" aria-live="polite" style="margin-block-end: 0;">
+                Select a department and call the next waiting token into consultation.
+              </p>
+            </div>
+            <div class="doctor-call-controls">
+              <label for="doc-call-dept" class="visually-hidden">Department to call next</label>
+              <select id="doc-call-dept" class="btn btn-secondary btn-sm">
+                <option value="Cardiology">Cardiology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Diagnostics &amp; Lab">Diagnostics &amp; Lab</option>
+                <option value="Dermatology">Dermatology</option>
+              </select>
+              <button type="button" class="btn btn-primary" id="doc-call-next-btn">
+                Call Next Patient
+              </button>
+            </div>
+          </div>
+
+          <!-- Patient List & Appointment Management Table -->
+          <div class="panel-card">
+            <div class="doctor-toolbar">
+              <div>
+                <h3 class="panel-title">Patient &amp; Appointment Queue</h3>
+                <p class="panel-subtitle" style="margin-block-end: 0;">Update visit status inline, reschedule slots, or call any waiting patient.</p>
+              </div>
+
+              <search>
+                <form class="doctor-filters" id="doctor-filter-form" novalidate>
+                  <label for="doc-search-input" class="visually-hidden">Search patient or token</label>
+                  <input
+                    type="search"
+                    id="doc-search-input"
+                    placeholder="Search patient or token..."
+                    aria-label="Search patient or token"
+                  >
+                  <label for="doc-filter-dept" class="visually-hidden">Filter by department</label>
+                  <select id="doc-filter-dept" aria-label="Filter appointments by department">
+                    <option value="all">All Departments</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="General Medicine">General Medicine</option>
+                    <option value="Diagnostics &amp; Lab">Diagnostics &amp; Lab</option>
+                    <option value="Dermatology">Dermatology</option>
+                  </select>
+                  <label for="doc-filter-status" class="visually-hidden">Filter by status</label>
+                  <select id="doc-filter-status" aria-label="Filter appointments by status">
+                    <option value="all">All Statuses</option>
+                    <option value="Waiting">Waiting</option>
+                    <option value="In Consultation">In Consultation</option>
+                    <option value="Completed">Completed</option>
+                    <option value="No-Show">No-Show</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                </form>
+              </search>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="doctor-table-caption" class="table-wrapper">
+              <table class="queue-table doctor-table" id="doctor-patient-table">
+                <caption id="doctor-table-caption" class="visually-hidden">
+                  Doctor patient list and appointment queue management table
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Token</th>
+                    <th scope="col">Patient</th>
+                    <th scope="col">Department &amp; Doctor</th>
+                    <th scope="col">Date &amp; Slot</th>
+                    <th scope="col">Update Status</th>
+                    <th scope="col">Manage</th>
+                  </tr>
+                </thead>
+                <tbody id="doctor-table-body">
                   <!-- Populated dynamically by app.js -->
                 </tbody>
               </table>
@@ -905,6 +1094,67 @@
           </div>
         </div>
       </div>
+    </div>
+  </dialog>
+
+  <!-- ======================================================================
+       RESCHEDULE APPOINTMENT DIALOG (Doctor Manage Appointments)
+       ====================================================================== -->
+  <dialog id="reschedule-dialog" class="app-dialog" closedby="any" aria-labelledby="reschedule-dialog-title">
+    <div class="dialog-header">
+      <h1 id="reschedule-dialog-title">Manage Appointment</h1>
+      <button
+        type="button"
+        class="dialog-close-btn"
+        command="close"
+        commandfor="reschedule-dialog"
+        aria-label="Close manage appointment dialog"
+      >
+        &times;
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="reschedule-summary" style="margin: 0; font-size: var(--text-sm); color: var(--ink-secondary);"></p>
+      <form id="reschedule-form" novalidate style="display: grid; gap: 1rem;">
+        <input type="hidden" id="reschedule-token" name="token">
+
+        <div class="field">
+          <label for="reschedule-doctor">Assigned Doctor</label>
+          <select id="reschedule-doctor" name="doctor" required data-error="reschedule-doctor-error"></select>
+          <div id="reschedule-doctor-error" class="error-msg">
+            <span role="img" aria-label="Error">⚠</span> Please select a doctor.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="reschedule-date">Appointment Date</label>
+          <input type="date" id="reschedule-date" name="date" required data-error="reschedule-date-error">
+          <div id="reschedule-date-error" class="error-msg">
+            <span role="img" aria-label="Error">⚠</span> Please choose a valid date.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="reschedule-time">Time Slot</label>
+          <select id="reschedule-time" name="time" required data-error="reschedule-time-error">
+            <option value="Immediate Walk-In Queue">Immediate Walk-In Queue</option>
+            <option value="09:30 AM – 10:00 AM">09:30 AM – 10:00 AM</option>
+            <option value="10:30 AM – 11:00 AM">10:30 AM – 11:00 AM</option>
+            <option value="11:30 AM – 12:00 PM">11:30 AM – 12:00 PM</option>
+            <option value="02:00 PM – 02:30 PM">02:00 PM – 02:30 PM</option>
+            <option value="03:30 PM – 04:00 PM">03:30 PM – 04:00 PM</option>
+            <option value="05:00 PM – 05:30 PM">05:00 PM – 05:30 PM</option>
+          </select>
+          <div id="reschedule-time-error" class="error-msg">
+            <span role="img" aria-label="Error">⚠</span> Please select a time slot.
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" command="close" commandfor="reschedule-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
     </div>
   </dialog>
 

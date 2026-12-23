@@ -469,12 +469,239 @@ const DEFAULT_DEPARTMENTS = [
   },
 ];
 
+const DEFAULT_APPOINTMENTS = [
+  {
+    token: "C-104",
+    num: 104,
+    department: "Cardiology",
+    doctor: "Dr. Ananya Sharma",
+    room: "Room 204",
+    patient: "Meenakshi Rao",
+    phone: "+91 98111 20341",
+    date: getLocalPlainDateOffset(0),
+    time: "11:30 AM – 12:00 PM",
+    priority: "Standard",
+    status: "In Consultation",
+  },
+  {
+    token: "C-105",
+    num: 105,
+    department: "Cardiology",
+    doctor: "Dr. Ananya Sharma",
+    room: "Room 204",
+    patient: "Arjun Kapoor",
+    phone: "+91 98204 51290",
+    date: getLocalPlainDateOffset(0),
+    time: "Immediate Walk-In Queue",
+    priority: "Senior Citizen",
+    status: "Waiting",
+  },
+  {
+    token: "C-106",
+    num: 106,
+    department: "Cardiology",
+    doctor: "Dr. Ananya Sharma",
+    room: "Room 204",
+    patient: "Priya Menon",
+    phone: "+91 98201 44510",
+    date: getLocalPlainDateOffset(0),
+    time: "02:00 PM – 02:30 PM",
+    priority: "Standard",
+    status: "Waiting",
+  },
+  {
+    token: "C-107",
+    num: 107,
+    department: "Cardiology",
+    doctor: "Dr. Kabir Malhotra",
+    room: "Room 206",
+    patient: "Devansh Joshi",
+    phone: "+91 98332 11804",
+    date: getLocalPlainDateOffset(0),
+    time: "02:00 PM – 02:30 PM",
+    priority: "Follow-Up",
+    status: "Waiting",
+  },
+  {
+    token: "C-108",
+    num: 108,
+    department: "Cardiology",
+    doctor: "Dr. Ananya Sharma",
+    room: "Room 204",
+    patient: "Nandini Das",
+    phone: "+91 98450 99812",
+    date: getLocalPlainDateOffset(0),
+    time: "03:30 PM – 04:00 PM",
+    priority: "Standard",
+    status: "Waiting",
+  },
+  {
+    token: "O-208",
+    num: 208,
+    department: "Orthopedics",
+    doctor: "Dr. Vikram Nair",
+    room: "Room 112",
+    patient: "Rakesh Gupta",
+    phone: "+91 98109 77321",
+    date: getLocalPlainDateOffset(0),
+    time: "11:30 AM – 12:00 PM",
+    priority: "Standard",
+    status: "In Consultation",
+  },
+  {
+    token: "O-209",
+    num: 209,
+    department: "Orthopedics",
+    doctor: "Dr. Vikram Nair",
+    room: "Room 112",
+    patient: "Sneha Kulkarni",
+    phone: "+91 98221 33409",
+    date: getLocalPlainDateOffset(0),
+    time: "02:00 PM – 02:30 PM",
+    priority: "Standard",
+    status: "Waiting",
+  },
+  {
+    token: "O-210",
+    num: 210,
+    department: "Orthopedics",
+    doctor: "Dr. Neha Kulkarni",
+    room: "Room 114",
+    patient: "Harish Bhat",
+    phone: "+91 98441 66012",
+    date: getLocalPlainDateOffset(0),
+    time: "03:30 PM – 04:00 PM",
+    priority: "Senior Citizen",
+    status: "Waiting",
+  },
+  {
+    token: "P-312",
+    num: 312,
+    department: "Pediatrics",
+    doctor: "Dr. Meera Patel",
+    room: "Room 105",
+    patient: "Aarohi Shah",
+    phone: "+91 98980 22314",
+    date: getLocalPlainDateOffset(0),
+    time: "11:30 AM – 12:00 PM",
+    priority: "Standard",
+    status: "In Consultation",
+  },
+  {
+    token: "P-313",
+    num: 313,
+    department: "Pediatrics",
+    doctor: "Dr. Meera Patel",
+    room: "Room 105",
+    patient: "Vihaan Desai",
+    phone: "+91 98791 45201",
+    date: getLocalPlainDateOffset(0),
+    time: "02:00 PM – 02:30 PM",
+    priority: "Standard",
+    status: "Waiting",
+  },
+  {
+    token: "P-314",
+    num: 314,
+    department: "Pediatrics",
+    doctor: "Dr. Arjun Menon",
+    room: "Room 107",
+    patient: "Reyansh Nair",
+    phone: "+91 98470 55109",
+    date: getLocalPlainDateOffset(0),
+    time: "02:00 PM – 02:30 PM",
+    priority: "Follow-Up",
+    status: "Waiting",
+  },
+  {
+    token: "G-519",
+    num: 519,
+    department: "General Medicine",
+    doctor: "Dr. Rohan Verma",
+    room: "Room 101",
+    patient: "Suresh Iyer",
+    phone: "+91 98180 41230",
+    date: getLocalPlainDateOffset(0),
+    time: "11:30 AM – 12:00 PM",
+    priority: "Standard",
+    status: "In Consultation",
+  },
+  {
+    token: "G-520",
+    num: 520,
+    department: "General Medicine",
+    doctor: "Dr. Sanya Iyer",
+    room: "Room 103",
+    patient: "Kavya Nambiar",
+    phone: "+91 98455 77102",
+    date: getLocalPlainDateOffset(0),
+    time: "02:00 PM – 02:30 PM",
+    priority: "Standard",
+    status: "Waiting",
+  },
+  {
+    token: "D-405",
+    num: 405,
+    department: "Diagnostics & Lab",
+    doctor: "Phlebotomy Bay 03",
+    room: "Lab Wing B",
+    patient: "Farhan Siddiqui",
+    phone: "+91 98310 66284",
+    date: getLocalPlainDateOffset(0),
+    time: "Immediate Walk-In Queue",
+    priority: "Standard",
+    status: "In Consultation",
+  },
+  {
+    token: "D-406",
+    num: 406,
+    department: "Diagnostics & Lab",
+    doctor: "Radiology Suite 02",
+    room: "Lab Wing B",
+    patient: "Anjali Bose",
+    phone: "+91 98301 90412",
+    date: getLocalPlainDateOffset(0),
+    time: "02:00 PM – 02:30 PM",
+    priority: "Standard",
+    status: "Waiting",
+  },
+  {
+    token: "S-602",
+    num: 602,
+    department: "Dermatology",
+    doctor: "Dr. Kavita Rao",
+    room: "Room 308",
+    patient: "Tanvi Malhotra",
+    phone: "+91 98112 88540",
+    date: getLocalPlainDateOffset(0),
+    time: "11:30 AM – 12:00 PM",
+    priority: "Standard",
+    status: "In Consultation",
+  },
+  {
+    token: "S-603",
+    num: 603,
+    department: "Dermatology",
+    doctor: "Dr. Siddharth Bose",
+    room: "Room 310",
+    patient: "Mohit Chatterjee",
+    phone: "+91 98740 12908",
+    date: getLocalPlainDateOffset(0),
+    time: "03:30 PM – 04:00 PM",
+    priority: "Standard",
+    status: "Waiting",
+  },
+];
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_QUEUE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed.departments) && typeof parsed.servedToday === "number") {
+        if (!Array.isArray(parsed.appointments) || !parsed.appointments.length) {
+          parsed.appointments = structuredClone(DEFAULT_APPOINTMENTS);
+        }
         return parsed;
       }
     }
@@ -483,8 +710,66 @@ function loadState() {
   }
   return {
     servedToday: 248,
-    lastUpdatedText: "Synced just now",
+    lastUpdatedText: "just now",
+    issuedTokens: DEFAULT_APPOINTMENTS.map((a) => a.token),
     departments: structuredClone(DEFAULT_DEPARTMENTS),
+    appointments: structuredClone(DEFAULT_APPOINTMENTS),
+  };
+}
+
+function issueUniqueToken(state, dept) {
+  state.issuedTokens = Array.isArray(state.issuedTokens) ? state.issuedTokens : [];
+  const used = new Set(state.issuedTokens);
+  for (const d of state.departments) {
+    if (d.customTokens) {
+      for (const k of Object.keys(d.customTokens)) used.add(k);
+    }
+  }
+
+  let candidateNum = dept.lastIssuedNum + 1;
+  let candidateToken = `${dept.prefix}-${candidateNum}`;
+  while (used.has(candidateToken)) {
+    candidateNum += 1;
+    candidateToken = `${dept.prefix}-${candidateNum}`;
+  }
+
+  dept.lastIssuedNum = candidateNum;
+  state.issuedTokens.push(candidateToken);
+  return {
+    token: candidateToken,
+    num: candidateNum,
+    currentToken: `${dept.prefix}-${dept.currentNum}`,
+    position: Math.max(0, candidateNum - dept.currentNum),
+  };
+}
+
+function getQueuePositionDetails(dept, tokenNum) {
+  const diff = tokenNum - dept.currentNum;
+  if (diff < 0) {
+    return {
+      diff,
+      ahead: 0,
+      estWait: 0,
+      positionText: "Completed",
+      subtext: "Consultation already completed",
+    };
+  }
+  if (diff === 0) {
+    return {
+      diff,
+      ahead: 0,
+      estWait: 0,
+      positionText: "Now Serving",
+      subtext: `Your turn now · Proceed to ${dept.room}`,
+    };
+  }
+  const estWait = diff * dept.avgMinutesPerPatient;
+  return {
+    diff,
+    ahead: diff,
+    estWait,
+    positionText: `#${diff} in Queue`,
+    subtext: `${diff} ${diff === 1 ? "patient" : "patients"} ahead · Est. ~${estWait} min`,
   };
 }
 
@@ -576,9 +861,48 @@ document.addEventListener("DOMContentLoaded", () => {
   const heroMiniListEl = document.getElementById("hero-mini-list");
 
   const queueBodyEl = document.getElementById("queue-table-body");
+  const queueSyncStatusEl = document.getElementById("queue-sync-status");
   const deptFilterEl = document.getElementById("dept-filter");
   const staffColHeaderEl = document.getElementById("staff-col-header");
+  const autoSyncBtn = document.getElementById("auto-sync-btn");
   const simulateAdvanceBtn = document.getElementById("simulate-advance-btn");
+
+  const doctorLockedCard = document.getElementById("doctor-locked-card");
+  const doctorWorkspace = document.getElementById("doctor-workspace");
+  const demoDoctorBtn = document.getElementById("demo-doctor-btn");
+  const openStaffLoginBtn = document.getElementById("open-staff-login-btn");
+  const sessionDoctorLink = document.getElementById("session-doctor-link");
+
+  const docKpiTotal = document.getElementById("doc-kpi-total");
+  const docKpiWaiting = document.getElementById("doc-kpi-waiting");
+  const docKpiServing = document.getElementById("doc-kpi-serving");
+  const docKpiCompleted = document.getElementById("doc-kpi-completed");
+
+  const docCallDeptSelect = document.getElementById("doc-call-dept");
+  const docCallNextBtn = document.getElementById("doc-call-next-btn");
+  const docCallStatusEl = document.getElementById("doc-call-status");
+
+  const docSearchInput = document.getElementById("doc-search-input");
+  const docFilterDeptSelect = document.getElementById("doc-filter-dept");
+  const docFilterStatusSelect = document.getElementById("doc-filter-status");
+  const docTableBodyEl = document.getElementById("doctor-table-body");
+
+  const rescheduleDialog = document.getElementById("reschedule-dialog");
+  const rescheduleForm = document.getElementById("reschedule-form");
+  const rescheduleSummaryEl = document.getElementById("reschedule-summary");
+  const rescheduleTokenInput = document.getElementById("reschedule-token");
+  const rescheduleDoctorSelect = document.getElementById("reschedule-doctor");
+  const rescheduleDateInput = document.getElementById("reschedule-date");
+  const rescheduleTimeSelect = document.getElementById("reschedule-time");
+
+  const quickTokenForm = document.getElementById("quick-token-form");
+  const quickTokenDeptSelect = document.getElementById("quick-token-dept");
+  const dtsGeneratedNote = document.getElementById("dts-generated-note");
+  const dtsCurrentTokenEl = document.getElementById("dts-current-token");
+  const dtsCurrentDeptEl = document.getElementById("dts-current-dept");
+  const dtsQueuePositionEl = document.getElementById("dts-queue-position");
+  const dtsYourTokenEl = document.getElementById("dts-your-token");
+  const dtsPositionMetaEl = document.getElementById("dts-position-meta");
 
   const tokenSearchForm = document.getElementById("token-search-form");
   const tokenQueryInput = document.getElementById("token-query");
@@ -658,6 +982,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function getWaitingAppointments(deptId) {
+    return (state.appointments || [])
+      .filter((a) => a.department === deptId && a.status === "Waiting")
+      .sort((a, b) => a.num - b.num);
+  }
+
   function renderQueueTable() {
     const filter = deptFilterEl.value;
     const isStaff = session?.role === "staff";
@@ -668,8 +998,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const rows = state.departments.filter((d) => filter === "all" || d.id === filter);
     for (const dept of rows) {
       const tr = document.createElement("tr");
-      const waitingCount = Math.max(0, dept.lastIssuedNum - dept.currentNum);
-      const nextToken = waitingCount > 0 ? formatToken(dept.prefix, dept.currentNum + 1) : "—";
+      const waitingAppts = getWaitingAppointments(dept.id);
+      const waitingCount = waitingAppts.length > 0
+        ? waitingAppts.length
+        : Math.max(0, dept.lastIssuedNum - dept.currentNum);
+      const nextToken = waitingAppts.length > 0
+        ? waitingAppts[0].token
+        : waitingCount > 0
+          ? formatToken(dept.prefix, dept.currentNum + 1)
+          : "—";
       const estWait = waitingCount * dept.avgMinutesPerPatient;
       const badge = getStatusBadgeInfo(dept);
 
@@ -695,10 +1032,19 @@ document.addEventListener("DOMContentLoaded", () => {
       tdNext.dataset.label = "Next Token";
       tdNext.textContent = nextToken;
 
-      // Waiting
+      // Waiting (count + waiting tokens preview)
       const tdWaiting = document.createElement("td");
       tdWaiting.dataset.label = "Waiting";
-      tdWaiting.textContent = `${waitingCount} ${waitingCount === 1 ? "patient" : "patients"}`;
+      const waitMain = document.createElement("span");
+      waitMain.textContent = `${waitingCount} ${waitingCount === 1 ? "patient" : "patients"}`;
+      tdWaiting.append(waitMain);
+      if (waitingAppts.length > 0) {
+        const waitTokens = document.createElement("span");
+        waitTokens.className = "dept-subtext";
+        const previewList = waitingAppts.slice(0, 3).map((a) => a.token).join(", ");
+        waitTokens.textContent = waitingAppts.length > 3 ? `${previewList}…` : previewList;
+        tdWaiting.append(waitTokens);
+      }
 
       // Est. Wait
       const tdWait = document.createElement("td");
@@ -758,16 +1104,22 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const diff = num - dept.currentNum;
+    const apptRecord = (state.appointments || []).find((a) => a.token === code);
+    const pos = getQueuePositionDetails(dept, num);
+    const diff = pos.diff;
     let statusLabel = "Waiting in Queue";
     let statusCls = "status-wait";
     let stepIndex = 1; // 0: Checked In, 1: Vitals, 2: Next Up, 3: With Doctor
 
-    if (diff < 0) {
+    if (apptRecord?.status === "Cancelled" || apptRecord?.status === "No-Show") {
+      statusLabel = apptRecord.status;
+      statusCls = "status-urgent";
+      stepIndex = 0;
+    } else if (apptRecord?.status === "Completed" || diff < 0) {
       statusLabel = "Consultation Completed";
       statusCls = "status-ready";
       stepIndex = 4;
-    } else if (diff === 0) {
+    } else if (apptRecord?.status === "In Consultation" || diff === 0) {
       statusLabel = "Now Serving · Proceed to Room";
       statusCls = "status-ready";
       stepIndex = 3;
@@ -776,6 +1128,8 @@ document.addEventListener("DOMContentLoaded", () => {
       statusCls = "status-next";
       stepIndex = 2;
     }
+
+    renderDigitalTokenStrip(dept, code, num);
 
     const topRow = document.createElement("div");
     topRow.className = "token-result-top";
@@ -793,15 +1147,22 @@ document.addEventListener("DOMContentLoaded", () => {
     metaGrid.className = "token-result-meta";
 
     const customInfo = dept.customTokens?.[code];
-    const assignedDoctor = customInfo?.doctor || dept.doctor;
-    const assignedRoom = customInfo?.room || dept.room;
+    const assignedDoctor = apptRecord?.doctor || customInfo?.doctor || dept.doctor;
+    const assignedRoom = apptRecord?.room || customInfo?.room || dept.room;
     const metaItems = [
+      ["Current Token", formatToken(dept.prefix, dept.currentNum)],
+      ["Queue Position", pos.positionText],
       ["Department", dept.id],
       ["Doctor & Room", `${assignedDoctor} · ${assignedRoom}`],
-      ["Patients Ahead", diff <= 0 ? "0" : String(diff)],
-      ["Estimated Wait", diff <= 0 ? "0 min" : `~${diff * dept.avgMinutesPerPatient} min`],
+      ["Patients Ahead", String(pos.ahead)],
+      ["Estimated Wait", pos.ahead === 0 ? "0 min" : `~${pos.estWait} min`],
     ];
-    if (customInfo) {
+    if (apptRecord) {
+      metaItems.push(
+        ["Patient", apptRecord.patient],
+        ["Appointment", `${formatPlainDateForDisplay(apptRecord.date)} · ${apptRecord.time}`]
+      );
+    } else if (customInfo) {
       metaItems.push(["Patient", customInfo.patient], ["Appointment", customInfo.slot]);
     }
 
@@ -833,40 +1194,291 @@ document.addEventListener("DOMContentLoaded", () => {
     tokenResultEl.append(topRow, metaGrid, stepper);
   }
 
-  function advanceDepartment(deptId) {
+  function advanceDepartment(deptId, { allowSynthesize = false } = {}) {
     const dept = state.departments.find((d) => d.id === deptId);
-    if (!dept) return;
-    if (dept.currentNum < dept.lastIssuedNum) {
-      dept.currentNum += 1;
-    } else {
-      dept.currentNum += 1;
-      dept.lastIssuedNum += 2;
+    if (!dept) return null;
+
+    // Mark currently serving appointment as Completed
+    for (const appt of state.appointments) {
+      if (appt.department === deptId && appt.status === "In Consultation") {
+        appt.status = "Completed";
+      }
     }
+
+    const waitingList = getWaitingAppointments(deptId);
+    let calledAppt = waitingList[0] || null;
+
+    if (calledAppt) {
+      dept.currentNum = Math.max(dept.currentNum + 1, calledAppt.num);
+      calledAppt.status = "In Consultation";
+    } else if (dept.currentNum < dept.lastIssuedNum) {
+      dept.currentNum += 1;
+    } else if (allowSynthesize) {
+      const issued = issueUniqueToken(state, dept);
+      dept.currentNum = issued.num;
+      calledAppt = {
+        token: issued.token,
+        num: issued.num,
+        department: dept.id,
+        doctor: dept.doctor,
+        room: dept.room,
+        patient: "Walk-In Patient",
+        phone: "+91 98000 00000",
+        date: getLocalPlainDateOffset(0),
+        time: "Immediate Walk-In Queue",
+        priority: "Standard",
+        status: "In Consultation",
+      };
+      state.appointments.push(calledAppt);
+    } else {
+      return { empty: true, department: dept.id };
+    }
+
     state.servedToday += 1;
     state.lastUpdatedText = `at ${formatTimeNow()}`;
     saveState(state);
     renderAll();
+
+    return {
+      empty: false,
+      department: dept.id,
+      token: calledAppt ? calledAppt.token : formatToken(dept.prefix, dept.currentNum),
+      patient: calledAppt?.patient || "Next Token",
+      room: calledAppt?.room || dept.room,
+    };
   }
 
   function advanceAllActiveSample() {
-    // Advance first two departments that have waiting patients (or rotate one)
     let advanced = 0;
     for (const dept of state.departments) {
-      if (dept.currentNum < dept.lastIssuedNum) {
-        dept.currentNum += 1;
-        state.servedToday += 1;
-        advanced += 1;
-        if (advanced >= 2) break;
+      const hasWaiting = getWaitingAppointments(dept.id).length > 0 || dept.currentNum < dept.lastIssuedNum;
+      if (hasWaiting) {
+        const res = advanceDepartment(dept.id);
+        if (res && !res.empty) {
+          advanced += 1;
+          if (advanced >= 1) break;
+        }
       }
     }
     if (advanced === 0) {
-      state.departments[0].lastIssuedNum += 3;
-      state.departments[0].currentNum += 1;
-      state.servedToday += 1;
+      advanceDepartment(state.departments[0].id, { allowSynthesize: true });
     }
-    state.lastUpdatedText = `at ${formatTimeNow()}`;
-    saveState(state);
-    renderAll();
+  }
+
+  function openRescheduleModal(appt) {
+    if (!rescheduleDialog) return;
+    rescheduleTokenInput.value = appt.token;
+    rescheduleSummaryEl.textContent = `${appt.token} · ${appt.patient} (${appt.department})`;
+
+    rescheduleDoctorSelect.replaceChildren();
+    const docs = DEPARTMENT_DOCTORS[appt.department] || [];
+    for (const doc of docs) {
+      const opt = document.createElement("option");
+      opt.value = doc.name;
+      opt.textContent = `${doc.name} (${doc.specialty} · ${doc.room})`;
+      if (doc.name === appt.doctor) opt.selected = true;
+      rescheduleDoctorSelect.append(opt);
+    }
+
+    rescheduleDateInput.min = getLocalPlainDateOffset(0);
+    rescheduleDateInput.max = getLocalPlainDateOffset(30);
+    rescheduleDateInput.value = appt.date || getLocalPlainDateOffset(0);
+    rescheduleTimeSelect.value = appt.time || "Immediate Walk-In Queue";
+
+    if (!rescheduleDialog.open) rescheduleDialog.showModal();
+  }
+
+  function renderDoctorDashboard() {
+    const isStaff = session?.role === "staff";
+    if (doctorLockedCard) doctorLockedCard.hidden = isStaff;
+    if (doctorWorkspace) doctorWorkspace.hidden = !isStaff;
+    if (sessionDoctorLink) sessionDoctorLink.hidden = !isStaff;
+    if (!isStaff || !docTableBodyEl) return;
+
+    const all = state.appointments || [];
+    docKpiTotal.textContent = String(all.length);
+    docKpiWaiting.textContent = String(all.filter((a) => a.status === "Waiting").length);
+    docKpiServing.textContent = String(all.filter((a) => a.status === "In Consultation").length);
+    docKpiCompleted.textContent = String(all.filter((a) => a.status === "Completed").length);
+
+    const searchQ = (docSearchInput?.value || "").trim().toLowerCase();
+    const deptFilter = docFilterDeptSelect?.value || "all";
+    const statusFilter = docFilterStatusSelect?.value || "all";
+
+    const filtered = all
+      .filter((a) => deptFilter === "all" || a.department === deptFilter)
+      .filter((a) => statusFilter === "all" || a.status === statusFilter)
+      .filter((a) => {
+        if (!searchQ) return true;
+        return (
+          a.token.toLowerCase().includes(searchQ) ||
+          a.patient.toLowerCase().includes(searchQ) ||
+          a.doctor.toLowerCase().includes(searchQ)
+        );
+      })
+      .sort((a, b) => {
+        const rank = { "In Consultation": 0, Waiting: 1, Completed: 2, "No-Show": 3, Cancelled: 4 };
+        const diffRank = (rank[a.status] ?? 5) - (rank[b.status] ?? 5);
+        return diffRank !== 0 ? diffRank : a.num - b.num;
+      });
+
+    docTableBodyEl.replaceChildren();
+
+    if (filtered.length === 0) {
+      const emptyTr = document.createElement("tr");
+      const emptyTd = document.createElement("td");
+      emptyTd.colSpan = 6;
+      emptyTd.textContent = "No patient appointments match the selected filters.";
+      emptyTr.append(emptyTd);
+      docTableBodyEl.append(emptyTr);
+      return;
+    }
+
+    const statusOptions = ["Waiting", "In Consultation", "Completed", "No-Show", "Cancelled"];
+
+    for (const appt of filtered) {
+      const tr = document.createElement("tr");
+
+      // Token (sticky row header)
+      const thToken = document.createElement("th");
+      thToken.scope = "row";
+      const tokPill = document.createElement("span");
+      tokPill.className = "token-pill";
+      tokPill.textContent = appt.token;
+      thToken.append(tokPill);
+
+      // Patient
+      const tdPatient = document.createElement("td");
+      tdPatient.dataset.label = "Patient";
+      const patName = document.createElement("strong");
+      patName.textContent = appt.patient;
+      const patPhone = document.createElement("span");
+      patPhone.className = "dept-subtext";
+      patPhone.textContent = appt.phone || "Registered";
+      tdPatient.append(patName, patPhone);
+      if (appt.priority && appt.priority !== "Standard") {
+        const prio = document.createElement("span");
+        prio.className = "priority-tag";
+        prio.textContent = appt.priority;
+        tdPatient.append(prio);
+      }
+
+      // Department & Doctor
+      const tdDept = document.createElement("td");
+      tdDept.dataset.label = "Department & Doctor";
+      tdDept.textContent = appt.department;
+      const docSub = document.createElement("span");
+      docSub.className = "dept-subtext";
+      docSub.textContent = `${appt.doctor} · ${appt.room}`;
+      tdDept.append(docSub);
+
+      // Date & Slot
+      const tdSlot = document.createElement("td");
+      tdSlot.dataset.label = "Date & Slot";
+      tdSlot.textContent = formatPlainDateForDisplay(appt.date);
+      const timeSub = document.createElement("span");
+      timeSub.className = "dept-subtext";
+      timeSub.textContent = appt.time;
+      tdSlot.append(timeSub);
+
+      // Update Status inline select
+      const tdStatus = document.createElement("td");
+      tdStatus.dataset.label = "Update Status";
+      const sel = document.createElement("select");
+      sel.className = "status-select";
+      sel.setAttribute("aria-label", `Status for ${appt.token} ${appt.patient}`);
+      for (const optLabel of statusOptions) {
+        const opt = document.createElement("option");
+        opt.value = optLabel;
+        opt.textContent = optLabel;
+        if (appt.status === optLabel) opt.selected = true;
+        sel.append(opt);
+      }
+      sel.addEventListener("change", () => {
+        const newStatus = sel.value;
+        const dept = state.departments.find((d) => d.id === appt.department);
+        if (newStatus === "In Consultation" && dept) {
+          for (const other of state.appointments) {
+            if (other.department === appt.department && other.token !== appt.token && other.status === "In Consultation") {
+              other.status = "Completed";
+            }
+          }
+          dept.currentNum = appt.num;
+        }
+        if (newStatus === "Completed" && appt.status !== "Completed") {
+          state.servedToday += 1;
+        }
+        appt.status = newStatus;
+        state.lastUpdatedText = `at ${formatTimeNow()}`;
+        saveState(state);
+        if (docCallStatusEl) {
+          docCallStatusEl.textContent = `Updated ${appt.token} (${appt.patient}) status to ${newStatus}.`;
+        }
+        renderAll();
+      });
+      tdStatus.append(sel);
+
+      // Manage Actions
+      const tdManage = document.createElement("td");
+      tdManage.dataset.label = "Manage";
+      const actionsWrap = document.createElement("div");
+      actionsWrap.className = "doctor-row-actions";
+
+      if (appt.status === "Waiting") {
+        const callOneBtn = document.createElement("button");
+        callOneBtn.type = "button";
+        callOneBtn.className = "btn btn-primary btn-sm";
+        callOneBtn.textContent = "Call";
+        callOneBtn.addEventListener("click", () => {
+          const dept = state.departments.find((d) => d.id === appt.department);
+          if (dept) {
+            for (const other of state.appointments) {
+              if (other.department === appt.department && other.status === "In Consultation") {
+                other.status = "Completed";
+              }
+            }
+            dept.currentNum = appt.num;
+          }
+          appt.status = "In Consultation";
+          state.servedToday += 1;
+          state.lastUpdatedText = `at ${formatTimeNow()}`;
+          saveState(state);
+          if (docCallStatusEl) {
+            docCallStatusEl.textContent = `Now calling ${appt.token} (${appt.patient}) to ${appt.room}.`;
+          }
+          renderAll();
+        });
+        actionsWrap.append(callOneBtn);
+      }
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "btn btn-secondary btn-sm";
+      editBtn.textContent = "Manage";
+      editBtn.addEventListener("click", () => openRescheduleModal(appt));
+      actionsWrap.append(editBtn);
+
+      if (appt.status !== "Cancelled" && appt.status !== "Completed") {
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "btn btn-ghost btn-sm";
+        cancelBtn.textContent = "Cancel";
+        cancelBtn.addEventListener("click", () => {
+          appt.status = "Cancelled";
+          state.lastUpdatedText = `at ${formatTimeNow()}`;
+          saveState(state);
+          if (docCallStatusEl) {
+            docCallStatusEl.textContent = `Cancelled appointment ${appt.token} (${appt.patient}).`;
+          }
+          renderAll();
+        });
+        actionsWrap.append(cancelBtn);
+      }
+
+      tdManage.append(actionsWrap);
+      tr.append(thToken, tdPatient, tdDept, tdSlot, tdStatus, tdManage);
+      docTableBodyEl.append(tr);
+    }
   }
 
   function prefillBookingFromSession() {
@@ -895,19 +1507,191 @@ document.addEventListener("DOMContentLoaded", () => {
       navLoginBtn.textContent = "Login";
     }
     renderQueueTable();
+    renderDoctorDashboard();
+  }
+
+  function renderDigitalTokenStrip(dept, tokenCode, tokenNum) {
+    if (!dept || !dtsCurrentTokenEl) return;
+    const pos = getQueuePositionDetails(dept, tokenNum);
+    dtsCurrentTokenEl.textContent = formatToken(dept.prefix, dept.currentNum);
+    dtsCurrentDeptEl.textContent = `Now serving · ${dept.id} (${dept.room})`;
+    dtsYourTokenEl.textContent = tokenCode;
+    dtsQueuePositionEl.textContent = pos.positionText;
+    dtsPositionMetaEl.textContent = pos.subtext;
   }
 
   function renderAll() {
     renderHeroPreview();
     renderQueueTable();
+    renderDoctorDashboard();
     if (activeLookupToken) {
       lookupToken(activeLookupToken);
     }
   }
 
+  // Automatic Live Queue Sync (every 12s, toggleable)
+  let autoSyncEnabled = true;
+  let syncCountdown = 12;
+
+  function updateAutoSyncStatusText() {
+    if (!queueSyncStatusEl) return;
+    if (autoSyncEnabled) {
+      queueSyncStatusEl.textContent = `Auto-updating every 12s · Next sync in ${syncCountdown}s · Last synced ${state.lastUpdatedText}`;
+    } else {
+      queueSyncStatusEl.textContent = `Auto-update paused · Last synced ${state.lastUpdatedText}`;
+    }
+  }
+
+  if (autoSyncBtn) {
+    autoSyncBtn.addEventListener("click", () => {
+      autoSyncEnabled = !autoSyncEnabled;
+      autoSyncBtn.setAttribute("aria-pressed", String(autoSyncEnabled));
+      const labelSpan = autoSyncBtn.querySelector("span:last-child");
+      if (labelSpan) {
+        labelSpan.textContent = autoSyncEnabled ? "Auto-Update: ON" : "Auto-Update: PAUSED";
+      }
+      if (autoSyncEnabled) syncCountdown = 12;
+      updateAutoSyncStatusText();
+    });
+  }
+
+  setInterval(() => {
+    if (!autoSyncEnabled) return;
+    syncCountdown -= 1;
+    if (syncCountdown <= 0) {
+      syncCountdown = 12;
+      advanceAllActiveSample();
+    }
+    updateAutoSyncStatusText();
+  }, 1000);
+
+  // Doctor Dashboard Event Listeners
+  demoDoctorBtn?.addEventListener("click", () => {
+    session = {
+      email: "dr.sharma@medisync.health",
+      name: "Dr. Ananya Sharma",
+      role: "staff",
+    };
+    saveSession(session);
+    renderSessionUI();
+    renderDoctorDashboard();
+    if (docCallStatusEl) {
+      docCallStatusEl.textContent = "Signed in as Dr. Ananya Sharma (Demo Doctor Session).";
+    }
+  });
+
+  openStaffLoginBtn?.addEventListener("click", () => {
+    switchAuthTab("signin");
+    const staffRadio = loginForm.querySelector('input[name="role"][value="staff"]');
+    if (staffRadio) staffRadio.checked = true;
+    if (!loginDialog.open) loginDialog.showModal();
+    loginEmailInput?.focus();
+  });
+
+  docCallNextBtn?.addEventListener("click", () => {
+    const targetDept = docCallDeptSelect?.value || "Cardiology";
+    const result = advanceDepartment(targetDept);
+    if (docCallStatusEl) {
+      if (!result || result.empty) {
+        docCallStatusEl.textContent = `No waiting patients remaining in ${targetDept}.`;
+      } else {
+        docCallStatusEl.textContent = `Now calling ${result.token} (${result.patient}) to ${result.room}.`;
+      }
+    }
+  });
+
+  docSearchInput?.addEventListener("input", renderDoctorDashboard);
+  docFilterDeptSelect?.addEventListener("change", renderDoctorDashboard);
+  docFilterStatusSelect?.addEventListener("change", renderDoctorDashboard);
+  document.getElementById("doctor-filter-form")?.addEventListener("submit", (e) => e.preventDefault());
+
+  rescheduleForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!validator.validateForm(rescheduleForm)) return;
+
+    const data = new FormData(rescheduleForm);
+    const token = String(data.get("token") || "");
+    const doctorName = String(data.get("doctor") || "");
+    const dateVal = String(data.get("date") || "");
+    const timeVal = String(data.get("time") || "");
+
+    const appt = (state.appointments || []).find((a) => a.token === token);
+    if (!appt) return;
+
+    const docObj = (DEPARTMENT_DOCTORS[appt.department] || []).find((d) => d.name === doctorName);
+    appt.doctor = docObj?.name || doctorName;
+    appt.room = docObj?.room || appt.room;
+    appt.date = dateVal;
+    appt.time = timeVal;
+
+    const dept = state.departments.find((d) => d.id === appt.department);
+    if (dept?.customTokens?.[token]) {
+      dept.customTokens[token].doctor = appt.doctor;
+      dept.customTokens[token].room = appt.room;
+      dept.customTokens[token].date = dateVal;
+      dept.customTokens[token].time = timeVal;
+      dept.customTokens[token].slot = `${formatPlainDateForDisplay(dateVal)} · ${timeVal}`;
+    }
+
+    state.lastUpdatedText = `at ${formatTimeNow()}`;
+    saveState(state);
+    rescheduleDialog.close("saved");
+    if (docCallStatusEl) {
+      docCallStatusEl.textContent = `Updated appointment ${appt.token} (${appt.patient}): ${appt.doctor}, ${formatPlainDateForDisplay(dateVal)} · ${timeVal}.`;
+    }
+    renderAll();
+  });
+
   // Event Listeners
   deptFilterEl.addEventListener("change", renderQueueTable);
-  simulateAdvanceBtn.addEventListener("click", advanceAllActiveSample);
+  simulateAdvanceBtn.addEventListener("click", () => {
+    syncCountdown = 12;
+    advanceAllActiveSample();
+    updateAutoSyncStatusText();
+  });
+
+  quickTokenForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const departmentName = quickTokenDeptSelect?.value || "Cardiology";
+    const dept = state.departments.find((d) => d.id === departmentName);
+    if (!dept) return;
+
+    const issued = issueUniqueToken(state, dept);
+    const todayIso = getLocalPlainDateOffset(0);
+    const walkInRecord = {
+      token: issued.token,
+      num: issued.num,
+      department: dept.id,
+      doctor: dept.doctor,
+      room: dept.room,
+      patient: session?.name || "Walk-In Patient",
+      phone: session?.phone || "Walk-In",
+      date: todayIso,
+      time: "Immediate Walk-In Queue",
+      priority: "Standard",
+      status: "Waiting",
+    };
+    state.appointments.push(walkInRecord);
+    dept.customTokens = dept.customTokens || {};
+    dept.customTokens[issued.token] = {
+      patient: walkInRecord.patient,
+      doctor: dept.doctor,
+      room: dept.room,
+      date: todayIso,
+      time: "Immediate Walk-In Queue",
+      slot: `${formatPlainDateForDisplay(todayIso)} · Walk-In Queue`,
+      priority: "Standard",
+    };
+    state.lastUpdatedText = `at ${formatTimeNow()}`;
+    saveState(state);
+
+    activeLookupToken = issued.token;
+    tokenQueryInput.value = issued.token;
+    if (dtsGeneratedNote) {
+      dtsGeneratedNote.textContent = `Issued unique token ${issued.token} for ${dept.id}`;
+    }
+    renderAll();
+  });
 
   tokenSearchForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -987,8 +1771,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const formattedDate = formatPlainDateForDisplay(appointmentDate);
     const slotSummary = `${formattedDate} · ${appointmentTime}`;
 
-    dept.lastIssuedNum += 1;
-    const newToken = formatToken(dept.prefix, dept.lastIssuedNum);
+    const issued = issueUniqueToken(state, dept);
+    const newToken = issued.token;
+    const bookingPhone = String(formData.get("patientPhone") || "").trim();
+    state.appointments.push({
+      token: newToken,
+      num: issued.num,
+      department: dept.id,
+      doctor: assignedDoctor,
+      room: assignedRoom,
+      patient: patientName,
+      phone: bookingPhone || "Registered",
+      date: appointmentDate,
+      time: appointmentTime,
+      priority,
+      status: "Waiting",
+    });
     dept.customTokens = dept.customTokens || {};
     dept.customTokens[newToken] = {
       patient: patientName,
@@ -1002,8 +1800,12 @@ document.addEventListener("DOMContentLoaded", () => {
     state.lastUpdatedText = `at ${formatTimeNow()}`;
     saveState(state);
 
-    const ahead = Math.max(0, dept.lastIssuedNum - dept.currentNum);
-    const estWait = ahead * dept.avgMinutesPerPatient;
+    const pos = getQueuePositionDetails(dept, issued.num);
+    activeLookupToken = newToken;
+    tokenQueryInput.value = newToken;
+    if (dtsGeneratedNote) {
+      dtsGeneratedNote.textContent = `Issued unique token ${newToken} for ${dept.id}`;
+    }
 
     bookingConfirmationEl.hidden = false;
     bookingConfirmationEl.replaceChildren();
@@ -1016,10 +1818,26 @@ document.addEventListener("DOMContentLoaded", () => {
     codeEl.className = "token-pass-code";
     codeEl.textContent = newToken;
 
+    const passMetrics = document.createElement("div");
+    passMetrics.className = "token-pass-metrics";
+    const metricPairs = [
+      ["Current Token", issued.currentToken],
+      ["Queue Position", pos.positionText],
+      ["Est. Wait", pos.ahead === 0 ? "0 min" : `~${pos.estWait} min`],
+    ];
+    for (const [label, val] of metricPairs) {
+      const span = document.createElement("span");
+      span.textContent = `${label}: `;
+      const strong = document.createElement("strong");
+      strong.textContent = val;
+      span.append(strong);
+      passMetrics.append(span);
+    }
+
     const details = document.createElement("p");
-    details.style.margin = "0.25rem 0 0.75rem";
+    details.style.margin = "0 0 0.75rem";
     details.style.fontSize = "var(--text-sm)";
-    details.textContent = `${patientName} · ${dept.id} (${assignedDoctor}, ${assignedRoom}) · ${slotSummary} · Est. wait ~${estWait} min.`;
+    details.textContent = `${patientName} · ${dept.id} (${assignedDoctor}, ${assignedRoom}) · ${slotSummary}.`;
 
     const trackBtn = document.createElement("button");
     trackBtn.type = "button";
@@ -1031,7 +1849,7 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("live-queue")?.scrollIntoView({ behavior: "smooth" });
     });
 
-    bookingConfirmationEl.append(heading, codeEl, details, trackBtn);
+    bookingConfirmationEl.append(heading, codeEl, passMetrics, details, trackBtn);
     bookingForm.reset();
     initBookingDateBounds();
     populateDoctorsForDepartment("");
@@ -1196,8 +2014,13 @@ document.addEventListener("DOMContentLoaded", () => {
     renderSessionUI();
   });
 
+  rescheduleDialog?.addEventListener("close", () => {
+    rescheduleDialog.returnValue = "";
+  });
+
   // Initial render
   tokenQueryInput.value = activeLookupToken;
   renderSessionUI();
   renderAll();
+  updateAutoSyncStatusText();
 });
